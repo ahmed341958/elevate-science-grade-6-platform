@@ -1,0 +1,4085 @@
+{
+ "title": "Savvas Elevate Science Grade 6",
+ "questions": [
+  {
+   "id": "g6_q1",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "easy",
+   "q": "What should a scientific question be?",
+   "choices": [
+    "Testable",
+    "A matter of taste",
+    "Already answered by opinion",
+    "Impossible to measure"
+   ],
+   "answer": 0,
+   "tip": "You can investigate it.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q2",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "easy",
+   "q": "What is a proposed, testable explanation?",
+   "choices": [
+    "Hypothesis",
+    "Conclusion",
+    "Data table",
+    "Law of taste"
+   ],
+   "answer": 0,
+   "tip": "It comes before the test.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q3",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "medium",
+   "q": "Which data are quantitative?",
+   "choices": [
+    "The plant is 15 cm tall",
+    "The leaf is dark green",
+    "The flower smells sweet",
+    "The stem feels rough"
+   ],
+   "answer": 0,
+   "tip": "Quantity means numbers.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q4",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "medium",
+   "q": "What is the purpose of a control group?",
+   "choices": [
+    "To give a comparison",
+    "To change every variable",
+    "To hide results",
+    "To replace trials"
+   ],
+   "answer": 0,
+   "tip": "It lacks the tested change.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q5",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "hard",
+   "q": "The data do not support your hypothesis. What should you do?",
+   "choices": [
+    "Report them honestly and rethink",
+    "Change the numbers",
+    "Delete the trials",
+    "Claim it was right"
+   ],
+   "answer": 0,
+   "tip": "Science follows evidence.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q6",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "easy",
+   "q": "What is made of only one kind of atom?",
+   "choices": [
+    "Element",
+    "Mixture",
+    "Solution",
+    "Compound"
+   ],
+   "answer": 0,
+   "tip": "Gold is one.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q7",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "easy",
+   "q": "What has two or more elements chemically joined?",
+   "choices": [
+    "Compound",
+    "Element",
+    "Mixture",
+    "Atom"
+   ],
+   "answer": 0,
+   "tip": "Water is one.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q8",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "medium",
+   "q": "Which is a mixture?",
+   "choices": [
+    "Air",
+    "Oxygen",
+    "Iron",
+    "Carbon dioxide"
+   ],
+   "answer": 0,
+   "tip": "Its parts are not bonded.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q9",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "medium",
+   "q": "What is the basic particle of an element?",
+   "choices": [
+    "Atom",
+    "Cell",
+    "Grain",
+    "Rock"
+   ],
+   "answer": 0,
+   "tip": "Very tiny.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q10",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "hard",
+   "q": "Which is a heterogeneous mixture?",
+   "choices": [
+    "Trail mix",
+    "Salt water",
+    "Pure water",
+    "Copper wire"
+   ],
+   "answer": 0,
+   "tip": "You can see the different parts.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q11",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "easy",
+   "q": "What is the amount of matter in an object?",
+   "choices": [
+    "Mass",
+    "Weight",
+    "Volume",
+    "Density"
+   ],
+   "answer": 0,
+   "tip": "Measured in grams.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q12",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "easy",
+   "q": "What is the force of gravity on an object?",
+   "choices": [
+    "Weight",
+    "Mass",
+    "Volume",
+    "Density"
+   ],
+   "answer": 0,
+   "tip": "Measured in newtons.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q13",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "medium",
+   "q": "What is the formula for density?",
+   "choices": [
+    "Mass divided by volume",
+    "Volume divided by mass",
+    "Mass times volume",
+    "Mass plus volume"
+   ],
+   "answer": 0,
+   "tip": "Grams per cubic centimeter.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q14",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "medium",
+   "q": "A 3 cm by 2 cm by 4 cm block has what volume?",
+   "choices": [
+    "24 cubic cm",
+    "9 cubic cm",
+    "14 cubic cm",
+    "12 cubic cm"
+   ],
+   "answer": 0,
+   "tip": "Multiply all three.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q15",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "hard",
+   "q": "An object has a mass of 30 g and volume of 10 cubic cm. What is its density?",
+   "choices": [
+    "3 g per cubic cm",
+    "300 g per cubic cm",
+    "20 g per cubic cm",
+    "0.3 g per cubic cm"
+   ],
+   "answer": 0,
+   "tip": "Divide mass by volume.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q16",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "easy",
+   "q": "Which is a physical change?",
+   "choices": [
+    "Melting ice",
+    "Burning wood",
+    "Rusting nails",
+    "Digesting food"
+   ],
+   "answer": 0,
+   "tip": "Same substance.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q17",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "easy",
+   "q": "Which is a chemical change?",
+   "choices": [
+    "Burning paper",
+    "Tearing paper",
+    "Folding paper",
+    "Wetting paper"
+   ],
+   "answer": 0,
+   "tip": "New substances form.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q18",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "medium",
+   "q": "What is conserved in a chemical reaction?",
+   "choices": [
+    "Mass",
+    "Color",
+    "Shape",
+    "State"
+   ],
+   "answer": 0,
+   "tip": "Atoms are rearranged.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q19",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "medium",
+   "q": "What is a reaction that releases heat called?",
+   "choices": [
+    "Exothermic",
+    "Endothermic",
+    "Physical",
+    "Neutral"
+   ],
+   "answer": 0,
+   "tip": "Exo means out.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q20",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "hard",
+   "q": "A sealed bag holds 50 g of reactants. After reacting, what is its mass?",
+   "choices": [
+    "50 g",
+    "Less than 50 g",
+    "More than 50 g",
+    "0 g"
+   ],
+   "answer": 0,
+   "tip": "Nothing gets in or out.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q21",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "easy",
+   "q": "Which state has a definite shape and volume?",
+   "choices": [
+    "Solid",
+    "Liquid",
+    "Gas",
+    "Plasma"
+   ],
+   "answer": 0,
+   "tip": "Like a book.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q22",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "easy",
+   "q": "Which has a definite volume but no definite shape?",
+   "choices": [
+    "Liquid",
+    "Solid",
+    "Gas",
+    "Ice"
+   ],
+   "answer": 0,
+   "tip": "It flows.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q23",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "medium",
+   "q": "What is the change from gas to liquid?",
+   "choices": [
+    "Condensation",
+    "Evaporation",
+    "Sublimation",
+    "Melting"
+   ],
+   "answer": 0,
+   "tip": "Drops on a cold glass.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q24",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "medium",
+   "q": "What is a solid changing directly to gas?",
+   "choices": [
+    "Sublimation",
+    "Condensation",
+    "Freezing",
+    "Boiling"
+   ],
+   "answer": 0,
+   "tip": "Dry ice does it.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q25",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "hard",
+   "q": "A sealed gas is squeezed at constant temperature. What happens to its pressure?",
+   "choices": [
+    "It increases",
+    "It decreases",
+    "It stays zero",
+    "It disappears"
+   ],
+   "answer": 0,
+   "tip": "Particles hit the walls more often.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q26",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "easy",
+   "q": "What measures the average kinetic energy of particles?",
+   "choices": [
+    "Temperature",
+    "Mass",
+    "Volume",
+    "Density"
+   ],
+   "answer": 0,
+   "tip": "Use a thermometer.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q27",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "easy",
+   "q": "What is energy moving from warmer to cooler matter?",
+   "choices": [
+    "Heat",
+    "Weight",
+    "Motion",
+    "Sound"
+   ],
+   "answer": 0,
+   "tip": "It flows one way on its own.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q28",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "medium",
+   "q": "At what Celsius temperature does pure water freeze at sea level?",
+   "choices": [
+    "0",
+    "32",
+    "100",
+    "273"
+   ],
+   "answer": 0,
+   "tip": "32 is the Fahrenheit value.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q29",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "medium",
+   "q": "What is absolute zero on the Kelvin scale?",
+   "choices": [
+    "0 K",
+    "100 K",
+    "273 K",
+    "373 K"
+   ],
+   "answer": 0,
+   "tip": "The lowest possible.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q30",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "hard",
+   "q": "Which has more thermal energy at the same temperature?",
+   "choices": [
+    "A full bathtub",
+    "A cup of water",
+    "Both the same",
+    "Neither has any"
+   ],
+   "answer": 0,
+   "tip": "More particles.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q31",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "easy",
+   "q": "Which transfer happens by direct contact?",
+   "choices": [
+    "Conduction",
+    "Convection",
+    "Radiation",
+    "Reflection"
+   ],
+   "answer": 0,
+   "tip": "Touching.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q32",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "easy",
+   "q": "How does the Sun's energy reach Earth?",
+   "choices": [
+    "Radiation",
+    "Conduction",
+    "Convection",
+    "Friction"
+   ],
+   "answer": 0,
+   "tip": "Space is nearly empty.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q33",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "medium",
+   "q": "Which transfer is by moving fluids?",
+   "choices": [
+    "Convection",
+    "Conduction",
+    "Radiation",
+    "Insulation"
+   ],
+   "answer": 0,
+   "tip": "Think of boiling soup.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q34",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "medium",
+   "q": "Why does warm air rise?",
+   "choices": [
+    "It is less dense",
+    "It is heavier",
+    "It has no particles",
+    "Gravity skips it"
+   ],
+   "answer": 0,
+   "tip": "Particles spread apart.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q35",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "hard",
+   "q": "Two objects touch until their temperatures match. What is this?",
+   "choices": [
+    "Thermal equilibrium",
+    "Absolute zero",
+    "Combustion",
+    "Sublimation"
+   ],
+   "answer": 0,
+   "tip": "Net heat flow stops.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q36",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "easy",
+   "q": "Which is a good insulator?",
+   "choices": [
+    "Foam",
+    "Copper",
+    "Aluminum",
+    "Silver"
+   ],
+   "answer": 0,
+   "tip": "It traps air.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q37",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "easy",
+   "q": "Which is a good conductor?",
+   "choices": [
+    "Metal",
+    "Wool",
+    "Wood",
+    "Plastic"
+   ],
+   "answer": 0,
+   "tip": "Pans are made of it.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q38",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "medium",
+   "q": "What happens to most materials when heated?",
+   "choices": [
+    "They expand",
+    "They shrink",
+    "They lose mass",
+    "They vanish"
+   ],
+   "answer": 0,
+   "tip": "Particles move apart.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q39",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "medium",
+   "q": "Which needs more heat to warm up: a material with high or low specific heat?",
+   "choices": [
+    "High specific heat",
+    "Low specific heat",
+    "Both the same",
+    "Neither needs heat"
+   ],
+   "answer": 0,
+   "tip": "Equal masses, same rise.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q40",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "hard",
+   "q": "Why do bridges have expansion gaps?",
+   "choices": [
+    "To allow for expansion in heat",
+    "To let cars bounce",
+    "To save paint",
+    "To stop radiation"
+   ],
+   "answer": 0,
+   "tip": "Hot days lengthen metal.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q41",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L1: Energy, Motion, Forces and Work",
+   "difficulty": "easy",
+   "q": "What is a push or a pull?",
+   "choices": [
+    "Force",
+    "Energy",
+    "Speed",
+    "Mass"
+   ],
+   "answer": 0,
+   "tip": "Measured in newtons.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q42",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L1: Energy, Motion, Forces and Work",
+   "difficulty": "easy",
+   "q": "What is the ability to do work?",
+   "choices": [
+    "Energy",
+    "Force",
+    "Distance",
+    "Time"
+   ],
+   "answer": 0,
+   "tip": "Measured in joules.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q43",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L1: Energy, Motion, Forces and Work",
+   "difficulty": "medium",
+   "q": "When is work done on an object?",
+   "choices": [
+    "A force moves it in the force's direction",
+    "You push a wall that stays still",
+    "An object rests on a table",
+    "You only think about it"
+   ],
+   "answer": 0,
+   "tip": "Movement is needed.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q44",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L1: Energy, Motion, Forces and Work",
+   "difficulty": "medium",
+   "q": "A 10 N force moves a box 3 m in its direction. How much work is done?",
+   "choices": [
+    "30 J",
+    "13 J",
+    "7 J",
+    "3 J"
+   ],
+   "answer": 0,
+   "tip": "Force times distance.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q45",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L1: Energy, Motion, Forces and Work",
+   "difficulty": "hard",
+   "q": "Balanced forces act on a moving puck. What happens?",
+   "choices": [
+    "It keeps the same velocity",
+    "It must stop at once",
+    "It speeds up",
+    "It turns"
+   ],
+   "answer": 0,
+   "tip": "No net force.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q46",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L2: Kinetic Energy and Potential",
+   "difficulty": "easy",
+   "q": "What is the energy of motion?",
+   "choices": [
+    "Kinetic",
+    "Potential",
+    "Chemical",
+    "Nuclear"
+   ],
+   "answer": 0,
+   "tip": "Moving things.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q47",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L2: Kinetic Energy and Potential",
+   "difficulty": "easy",
+   "q": "What is stored energy due to position?",
+   "choices": [
+    "Potential",
+    "Kinetic",
+    "Sound",
+    "Light"
+   ],
+   "answer": 0,
+   "tip": "A rock on a cliff.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q48",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L2: Kinetic Energy and Potential",
+   "difficulty": "medium",
+   "q": "Which has the most gravitational potential energy?",
+   "choices": [
+    "A ball on a high shelf",
+    "The same ball on the floor",
+    "The same ball on a low step",
+    "All are equal"
+   ],
+   "answer": 0,
+   "tip": "Height matters.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q49",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L2: Kinetic Energy and Potential",
+   "difficulty": "medium",
+   "q": "If speed doubles, kinetic energy becomes how many times larger?",
+   "choices": [
+    "4",
+    "2",
+    "8",
+    "1"
+   ],
+   "answer": 0,
+   "tip": "Speed is squared.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q50",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L2: Kinetic Energy and Potential",
+   "difficulty": "hard",
+   "q": "Where is a swinging pendulum fastest?",
+   "choices": [
+    "At the lowest point",
+    "At the highest point",
+    "At both ends",
+    "It never changes"
+   ],
+   "answer": 0,
+   "tip": "Potential becomes kinetic.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q51",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L3: Other Forms of Energy",
+   "difficulty": "easy",
+   "q": "What energy is stored in chemical bonds?",
+   "choices": [
+    "Chemical",
+    "Sound",
+    "Light",
+    "Kinetic only"
+   ],
+   "answer": 0,
+   "tip": "Food and fuel.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q52",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L3: Other Forms of Energy",
+   "difficulty": "easy",
+   "q": "What energy do vibrations carry to your ears?",
+   "choices": [
+    "Sound",
+    "Nuclear",
+    "Chemical",
+    "Gravitational"
+   ],
+   "answer": 0,
+   "tip": "You hear it.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q53",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L3: Other Forms of Energy",
+   "difficulty": "medium",
+   "q": "What energy is stored in an atom's nucleus?",
+   "choices": [
+    "Nuclear",
+    "Chemical",
+    "Elastic",
+    "Sound"
+   ],
+   "answer": 0,
+   "tip": "Used in power plants.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q54",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L3: Other Forms of Energy",
+   "difficulty": "medium",
+   "q": "What energy does a stretched rubber band store?",
+   "choices": [
+    "Elastic potential",
+    "Nuclear",
+    "Light",
+    "Sound"
+   ],
+   "answer": 0,
+   "tip": "It snaps back.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q55",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L3: Other Forms of Energy",
+   "difficulty": "hard",
+   "q": "Which is electromagnetic energy?",
+   "choices": [
+    "Visible light",
+    "A drum beat",
+    "A stretched spring",
+    "A rolling ball"
+   ],
+   "answer": 0,
+   "tip": "It can cross space.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q56",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L4: Energy Change and Conservation",
+   "difficulty": "easy",
+   "q": "What does the law of conservation of energy say?",
+   "choices": [
+    "Energy is not created or destroyed",
+    "Energy always disappears",
+    "Energy is made from nothing",
+    "Energy never changes form"
+   ],
+   "answer": 0,
+   "tip": "The total stays the same.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q57",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L4: Energy Change and Conservation",
+   "difficulty": "easy",
+   "q": "A toaster changes electrical energy mainly into what?",
+   "choices": [
+    "Thermal",
+    "Nuclear",
+    "Chemical",
+    "Elastic"
+   ],
+   "answer": 0,
+   "tip": "Bread gets hot.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q58",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L4: Energy Change and Conservation",
+   "difficulty": "medium",
+   "q": "What change happens in a car engine?",
+   "choices": [
+    "Chemical to thermal to motion",
+    "Light to nuclear",
+    "Sound to chemical",
+    "Motion to fuel"
+   ],
+   "answer": 0,
+   "tip": "Fuel burns.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q59",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L4: Energy Change and Conservation",
+   "difficulty": "medium",
+   "q": "Where does the \"lost\" energy of a sliding box go?",
+   "choices": [
+    "Into thermal energy",
+    "It is destroyed",
+    "Into mass of air only",
+    "Nowhere"
+   ],
+   "answer": 0,
+   "tip": "Friction warms things.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q60",
+   "unit": "2nd Trimester",
+   "module": "Topic (3): Energy",
+   "lesson": "L4: Energy Change and Conservation",
+   "difficulty": "hard",
+   "q": "A falling ball has 20 J of potential energy at the top. Ignoring air, what is its kinetic energy just before landing?",
+   "choices": [
+    "20 J",
+    "0 J",
+    "10 J",
+    "40 J"
+   ],
+   "answer": 0,
+   "tip": "It all converts.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q61",
+   "unit": "2nd Trimester",
+   "module": "Topic (5): Introduction to Earth's Systems",
+   "lesson": "L1: Matter and Energy in Earth's System",
+   "difficulty": "easy",
+   "q": "What is Earth's main energy source for surface processes?",
+   "choices": [
+    "The Sun",
+    "The Moon",
+    "The wind",
+    "Coal"
+   ],
+   "answer": 0,
+   "tip": "It drives weather.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q62",
+   "unit": "2nd Trimester",
+   "module": "Topic (5): Introduction to Earth's Systems",
+   "lesson": "L1: Matter and Energy in Earth's System",
+   "difficulty": "easy",
+   "q": "How many main spheres are often used to describe Earth?",
+   "choices": [
+    "Four",
+    "One",
+    "Two",
+    "Ten"
+   ],
+   "answer": 0,
+   "tip": "Geo, hydro, atmo, bio.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q63",
+   "unit": "2nd Trimester",
+   "module": "Topic (5): Introduction to Earth's Systems",
+   "lesson": "L1: Matter and Energy in Earth's System",
+   "difficulty": "medium",
+   "q": "What drives the movement of Earth's plates?",
+   "choices": [
+    "Heat from inside Earth",
+    "Sunlight on rocks",
+    "Ocean tides",
+    "Wind"
+   ],
+   "answer": 0,
+   "tip": "Internal energy.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q64",
+   "unit": "2nd Trimester",
+   "module": "Topic (5): Introduction to Earth's Systems",
+   "lesson": "L1: Matter and Energy in Earth's System",
+   "difficulty": "medium",
+   "q": "A volcano releasing gases links which spheres?",
+   "choices": [
+    "Geosphere and atmosphere",
+    "Biosphere and hydrosphere only",
+    "Only the geosphere",
+    "Only the biosphere"
+   ],
+   "answer": 0,
+   "tip": "Rock and air.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q65",
+   "unit": "2nd Trimester",
+   "module": "Topic (5): Introduction to Earth's Systems",
+   "lesson": "L1: Matter and Energy in Earth's System",
+   "difficulty": "hard",
+   "q": "What is a change that reduces its own cause called?",
+   "choices": [
+    "Negative feedback",
+    "Positive feedback",
+    "Erosion",
+    "Radiation"
+   ],
+   "answer": 0,
+   "tip": "It keeps balance.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q66",
+   "unit": "2nd Trimester",
+   "module": "Topic (5): Introduction to Earth's Systems",
+   "lesson": "L3: The Hydrosphere",
+   "difficulty": "easy",
+   "q": "What does the hydrosphere include?",
+   "choices": [
+    "All of Earth's water",
+    "Only rocks",
+    "Only gases",
+    "Only animals"
+   ],
+   "answer": 0,
+   "tip": "Hydro means water.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q67",
+   "unit": "2nd Trimester",
+   "module": "Topic (5): Introduction to Earth's Systems",
+   "lesson": "L3: The Hydrosphere",
+   "difficulty": "easy",
+   "q": "Where is most of Earth's water?",
+   "choices": [
+    "In the ocean",
+    "In rivers",
+    "In clouds",
+    "Underground"
+   ],
+   "answer": 0,
+   "tip": "About 97 percent.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q68",
+   "unit": "2nd Trimester",
+   "module": "Topic (5): Introduction to Earth's Systems",
+   "lesson": "L3: The Hydrosphere",
+   "difficulty": "medium",
+   "q": "What is the area drained by a river and its branches?",
+   "choices": [
+    "Watershed",
+    "Aquifer",
+    "Glacier",
+    "Estuary"
+   ],
+   "answer": 0,
+   "tip": "Water sheds into it.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q69",
+   "unit": "2nd Trimester",
+   "module": "Topic (5): Introduction to Earth's Systems",
+   "lesson": "L3: The Hydrosphere",
+   "difficulty": "medium",
+   "q": "What is a rock layer that holds and passes water?",
+   "choices": [
+    "Aquifer",
+    "Watershed",
+    "Delta",
+    "Trench"
+   ],
+   "answer": 0,
+   "tip": "Wells tap it.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q70",
+   "unit": "2nd Trimester",
+   "module": "Topic (5): Introduction to Earth's Systems",
+   "lesson": "L3: The Hydrosphere",
+   "difficulty": "hard",
+   "q": "Where does river water mix with salt water?",
+   "choices": [
+    "Estuary",
+    "Glacier",
+    "Spring",
+    "Aquifer"
+   ],
+   "answer": 0,
+   "tip": "At a river's mouth.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q71",
+   "unit": "2nd Trimester",
+   "module": "Topic (6): Weather in the Atmosphere",
+   "lesson": "L1: The Atmosphere Around You",
+   "difficulty": "easy",
+   "q": "What is the most common gas in air?",
+   "choices": [
+    "Nitrogen",
+    "Oxygen",
+    "Argon",
+    "Carbon dioxide"
+   ],
+   "answer": 0,
+   "tip": "About 78 percent.",
+   "svg": "weather_types"
+  },
+  {
+   "id": "g6_q72",
+   "unit": "2nd Trimester",
+   "module": "Topic (6): Weather in the Atmosphere",
+   "lesson": "L1: The Atmosphere Around You",
+   "difficulty": "easy",
+   "q": "In which layer does most weather happen?",
+   "choices": [
+    "Troposphere",
+    "Stratosphere",
+    "Mesosphere",
+    "Thermosphere"
+   ],
+   "answer": 0,
+   "tip": "The lowest one.",
+   "svg": "weather_types"
+  },
+  {
+   "id": "g6_q73",
+   "unit": "2nd Trimester",
+   "module": "Topic (6): Weather in the Atmosphere",
+   "lesson": "L1: The Atmosphere Around You",
+   "difficulty": "medium",
+   "q": "Which layer holds most of the ozone?",
+   "choices": [
+    "Stratosphere",
+    "Troposphere",
+    "Mesosphere",
+    "Exosphere"
+   ],
+   "answer": 0,
+   "tip": "It blocks UV.",
+   "svg": "weather_types"
+  },
+  {
+   "id": "g6_q74",
+   "unit": "2nd Trimester",
+   "module": "Topic (6): Weather in the Atmosphere",
+   "lesson": "L1: The Atmosphere Around You",
+   "difficulty": "medium",
+   "q": "What happens to air pressure as you go higher?",
+   "choices": [
+    "It decreases",
+    "It increases",
+    "It stays the same",
+    "It doubles"
+   ],
+   "answer": 0,
+   "tip": "Less air is above you.",
+   "svg": "weather_types"
+  },
+  {
+   "id": "g6_q75",
+   "unit": "2nd Trimester",
+   "module": "Topic (6): Weather in the Atmosphere",
+   "lesson": "L1: The Atmosphere Around You",
+   "difficulty": "hard",
+   "q": "What tool measures air pressure?",
+   "choices": [
+    "Barometer",
+    "Thermometer",
+    "Anemometer",
+    "Rain gauge"
+   ],
+   "answer": 0,
+   "tip": "Baro means weight.",
+   "svg": "weather_types"
+  },
+  {
+   "id": "g6_q76",
+   "unit": "2nd Trimester",
+   "module": "Topic (6): Weather in the Atmosphere",
+   "lesson": "L2: Water in the Atmosphere",
+   "difficulty": "easy",
+   "q": "What is the amount of water vapor in air called?",
+   "choices": [
+    "Humidity",
+    "Pressure",
+    "Wind",
+    "Density"
+   ],
+   "answer": 0,
+   "tip": "Damp days have more.",
+   "svg": "weather_types"
+  },
+  {
+   "id": "g6_q77",
+   "unit": "2nd Trimester",
+   "module": "Topic (6): Weather in the Atmosphere",
+   "lesson": "L2: Water in the Atmosphere",
+   "difficulty": "easy",
+   "q": "What are clouds made of?",
+   "choices": [
+    "Tiny water drops or ice crystals",
+    "Smoke only",
+    "Pure oxygen",
+    "Dust only"
+   ],
+   "answer": 0,
+   "tip": "Condensed water.",
+   "svg": "weather_types"
+  },
+  {
+   "id": "g6_q78",
+   "unit": "2nd Trimester",
+   "module": "Topic (6): Weather in the Atmosphere",
+   "lesson": "L2: Water in the Atmosphere",
+   "difficulty": "medium",
+   "q": "What is the temperature at which condensation begins?",
+   "choices": [
+    "Dew point",
+    "Boiling point",
+    "Melting point",
+    "Absolute zero"
+   ],
+   "answer": 0,
+   "tip": "Dew forms.",
+   "svg": "weather_types"
+  },
+  {
+   "id": "g6_q79",
+   "unit": "2nd Trimester",
+   "module": "Topic (6): Weather in the Atmosphere",
+   "lesson": "L2: Water in the Atmosphere",
+   "difficulty": "medium",
+   "q": "Which cloud is thin, high and wispy?",
+   "choices": [
+    "Cirrus",
+    "Cumulus",
+    "Stratus",
+    "Fog"
+   ],
+   "answer": 0,
+   "tip": "Made of ice.",
+   "svg": "weather_types"
+  },
+  {
+   "id": "g6_q80",
+   "unit": "2nd Trimester",
+   "module": "Topic (6): Weather in the Atmosphere",
+   "lesson": "L2: Water in the Atmosphere",
+   "difficulty": "hard",
+   "q": "Air holds half the water vapor it can. What is its relative humidity?",
+   "choices": [
+    "50 percent",
+    "5 percent",
+    "100 percent",
+    "200 percent"
+   ],
+   "answer": 0,
+   "tip": "Compare with the maximum.",
+   "svg": "weather_types"
+  },
+  {
+   "id": "g6_q81",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L1: Living Things",
+   "difficulty": "easy",
+   "q": "What is the basic unit of life?",
+   "choices": [
+    "Cell",
+    "Atom",
+    "Organ",
+    "Tissue"
+   ],
+   "answer": 0,
+   "tip": "All organisms have them.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q82",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L1: Living Things",
+   "difficulty": "easy",
+   "q": "Which is a trait of all living things?",
+   "choices": [
+    "They reproduce",
+    "They walk",
+    "They make their own food",
+    "They have leaves"
+   ],
+   "answer": 0,
+   "tip": "Think of new offspring.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q83",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L1: Living Things",
+   "difficulty": "medium",
+   "q": "What is keeping stable internal conditions called?",
+   "choices": [
+    "Homeostasis",
+    "Photosynthesis",
+    "Mutation",
+    "Migration"
+   ],
+   "answer": 0,
+   "tip": "Like body temperature.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q84",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L1: Living Things",
+   "difficulty": "medium",
+   "q": "An organism made of one cell is what?",
+   "choices": [
+    "Unicellular",
+    "Multicellular",
+    "Nonliving",
+    "A virus"
+   ],
+   "answer": 0,
+   "tip": "Uni means one.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q85",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L1: Living Things",
+   "difficulty": "hard",
+   "q": "A plant bends toward light. What is this?",
+   "choices": [
+    "Response to a stimulus",
+    "Reproduction",
+    "Classification",
+    "Decay"
+   ],
+   "answer": 0,
+   "tip": "Light is the signal.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q86",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L2: Classification System",
+   "difficulty": "easy",
+   "q": "What is the science of classifying organisms?",
+   "choices": [
+    "Taxonomy",
+    "Geology",
+    "Astronomy",
+    "Ecology"
+   ],
+   "answer": 0,
+   "tip": "It names and groups.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q87",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L2: Classification System",
+   "difficulty": "easy",
+   "q": "Which is the most specific level?",
+   "choices": [
+    "Species",
+    "Kingdom",
+    "Phylum",
+    "Domain"
+   ],
+   "answer": 0,
+   "tip": "The smallest group.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q88",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L2: Classification System",
+   "difficulty": "medium",
+   "q": "Which is the broadest level?",
+   "choices": [
+    "Domain",
+    "Genus",
+    "Family",
+    "Species"
+   ],
+   "answer": 0,
+   "tip": "There are three.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q89",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L2: Classification System",
+   "difficulty": "medium",
+   "q": "In Homo sapiens, what is Homo?",
+   "choices": [
+    "Genus",
+    "Species",
+    "Family",
+    "Kingdom"
+   ],
+   "answer": 0,
+   "tip": "The first name.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q90",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L2: Classification System",
+   "difficulty": "hard",
+   "q": "Two organisms share a genus. What else must they share?",
+   "choices": [
+    "Family",
+    "Species",
+    "Nothing",
+    "Only color"
+   ],
+   "answer": 0,
+   "tip": "Higher levels include genus.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q91",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L3: Viruses, Bacteria, Protists, and Fungi",
+   "difficulty": "easy",
+   "q": "Which has no nucleus?",
+   "choices": [
+    "Bacterium",
+    "Fungus",
+    "Amoeba",
+    "Mold"
+   ],
+   "answer": 0,
+   "tip": "It is a prokaryote.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q92",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L3: Viruses, Bacteria, Protists, and Fungi",
+   "difficulty": "easy",
+   "q": "Which can reproduce only inside a host cell?",
+   "choices": [
+    "Virus",
+    "Bacterium",
+    "Yeast",
+    "Mushroom"
+   ],
+   "answer": 0,
+   "tip": "It is not a cell.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q93",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L3: Viruses, Bacteria, Protists, and Fungi",
+   "difficulty": "medium",
+   "q": "How do fungi get food?",
+   "choices": [
+    "They absorb it",
+    "They photosynthesize",
+    "They chew it",
+    "They filter sunlight"
+   ],
+   "answer": 0,
+   "tip": "They digest outside the body.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q94",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L3: Viruses, Bacteria, Protists, and Fungi",
+   "difficulty": "medium",
+   "q": "Which is a protist?",
+   "choices": [
+    "Amoeba",
+    "Mushroom",
+    "Influenza",
+    "Moss"
+   ],
+   "answer": 0,
+   "tip": "A single cell with a nucleus.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q95",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L3: Viruses, Bacteria, Protists, and Fungi",
+   "difficulty": "hard",
+   "q": "Why do antibiotics not cure a cold?",
+   "choices": [
+    "Colds are caused by viruses",
+    "Colds are caused by fungi",
+    "Antibiotics feed viruses",
+    "Colds are not real"
+   ],
+   "answer": 0,
+   "tip": "They target bacteria.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q96",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L4: Plants and Animals",
+   "difficulty": "easy",
+   "q": "Which structure do plant cells have that animal cells lack?",
+   "choices": [
+    "Cell wall",
+    "Nucleus",
+    "Cell membrane",
+    "Mitochondria"
+   ],
+   "answer": 0,
+   "tip": "It is stiff.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q97",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L4: Plants and Animals",
+   "difficulty": "easy",
+   "q": "How do animals get food?",
+   "choices": [
+    "By eating other organisms",
+    "By photosynthesis",
+    "From sunlight only",
+    "From rocks"
+   ],
+   "answer": 0,
+   "tip": "They are consumers.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q98",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L4: Plants and Animals",
+   "difficulty": "medium",
+   "q": "Which plants have tubes to carry water?",
+   "choices": [
+    "Vascular plants",
+    "Mosses",
+    "Algae",
+    "Fungi"
+   ],
+   "answer": 0,
+   "tip": "Ferns have them.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q99",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L4: Plants and Animals",
+   "difficulty": "medium",
+   "q": "What is an animal without a backbone?",
+   "choices": [
+    "Invertebrate",
+    "Vertebrate",
+    "Mammal",
+    "Reptile"
+   ],
+   "answer": 0,
+   "tip": "Most animals.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q100",
+   "unit": "3rd Trimester",
+   "module": "Topic (10): Living Things in The Biosphere",
+   "lesson": "L4: Plants and Animals",
+   "difficulty": "hard",
+   "q": "Which group of plants makes seeds in flowers?",
+   "choices": [
+    "Angiosperms",
+    "Gymnosperms",
+    "Ferns",
+    "Mosses"
+   ],
+   "answer": 0,
+   "tip": "Fruit surrounds the seeds.",
+   "svg": "plant_parts"
+  },
+  {
+   "id": "g6_q101",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L1: Earth's Interior",
+   "difficulty": "easy",
+   "q": "What is Earth's outermost layer?",
+   "choices": [
+    "Crust",
+    "Mantle",
+    "Outer core",
+    "Inner core"
+   ],
+   "answer": 0,
+   "tip": "We live on it.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q102",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L1: Earth's Interior",
+   "difficulty": "easy",
+   "q": "Which layer is the thickest?",
+   "choices": [
+    "Mantle",
+    "Crust",
+    "Inner core",
+    "Soil"
+   ],
+   "answer": 0,
+   "tip": "Below the crust.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q103",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L1: Earth's Interior",
+   "difficulty": "medium",
+   "q": "Which layer is liquid metal?",
+   "choices": [
+    "Outer core",
+    "Inner core",
+    "Crust",
+    "Lithosphere"
+   ],
+   "answer": 0,
+   "tip": "Around the center.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q104",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L1: Earth's Interior",
+   "difficulty": "medium",
+   "q": "How do scientists mainly study the deep interior?",
+   "choices": [
+    "Seismic waves",
+    "Drilling to the core",
+    "Telescopes",
+    "Photographs"
+   ],
+   "answer": 0,
+   "tip": "Earthquakes help.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q105",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L1: Earth's Interior",
+   "difficulty": "hard",
+   "q": "Why is the inner core solid though very hot?",
+   "choices": [
+    "Enormous pressure",
+    "It is very cold",
+    "It is made of ice",
+    "It has no mass"
+   ],
+   "answer": 0,
+   "tip": "Particles are squeezed.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q106",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L2: Minerals",
+   "difficulty": "easy",
+   "q": "Which is true of a mineral?",
+   "choices": [
+    "It is naturally occurring",
+    "It is made by animals only",
+    "It is a liquid",
+    "It is plastic"
+   ],
+   "answer": 0,
+   "tip": "Also solid and inorganic.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q107",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L2: Minerals",
+   "difficulty": "easy",
+   "q": "What scale ranks mineral hardness?",
+   "choices": [
+    "Mohs scale",
+    "Kelvin scale",
+    "Richter scale",
+    "pH scale"
+   ],
+   "answer": 0,
+   "tip": "Talc is 1.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q108",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L2: Minerals",
+   "difficulty": "medium",
+   "q": "Which is the hardest mineral on that scale?",
+   "choices": [
+    "Diamond",
+    "Talc",
+    "Quartz",
+    "Calcite"
+   ],
+   "answer": 0,
+   "tip": "It is rated 10.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q109",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L2: Minerals",
+   "difficulty": "medium",
+   "q": "What is how a mineral reflects light called?",
+   "choices": [
+    "Luster",
+    "Streak",
+    "Cleavage",
+    "Density"
+   ],
+   "answer": 0,
+   "tip": "Metallic or glassy.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q110",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L2: Minerals",
+   "difficulty": "hard",
+   "q": "A mineral splits into flat sheets. What property is this?",
+   "choices": [
+    "Cleavage",
+    "Fracture",
+    "Streak",
+    "Luster"
+   ],
+   "answer": 0,
+   "tip": "Mica does it.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q111",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L3: Rocks",
+   "difficulty": "easy",
+   "q": "Which rock forms from cooled melted rock?",
+   "choices": [
+    "Igneous",
+    "Sedimentary",
+    "Metamorphic",
+    "Mineral ore only"
+   ],
+   "answer": 0,
+   "tip": "From magma or lava.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q112",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L3: Rocks",
+   "difficulty": "easy",
+   "q": "Which rock often holds fossils?",
+   "choices": [
+    "Sedimentary",
+    "Igneous",
+    "Metamorphic",
+    "Lava"
+   ],
+   "answer": 0,
+   "tip": "Layers.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q113",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L3: Rocks",
+   "difficulty": "medium",
+   "q": "Which is a metamorphic rock?",
+   "choices": [
+    "Marble",
+    "Basalt",
+    "Sandstone",
+    "Granite"
+   ],
+   "answer": 0,
+   "tip": "It was limestone.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q114",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L3: Rocks",
+   "difficulty": "medium",
+   "q": "Large crystals in igneous rock suggest what?",
+   "choices": [
+    "Slow cooling underground",
+    "Fast cooling at the surface",
+    "No cooling",
+    "Cooling in seconds"
+   ],
+   "answer": 0,
+   "tip": "Time lets crystals grow.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q115",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L3: Rocks",
+   "difficulty": "hard",
+   "q": "Which process turns sediment into rock?",
+   "choices": [
+    "Compaction and cementation",
+    "Melting and boiling",
+    "Evaporation only",
+    "Photosynthesis"
+   ],
+   "answer": 0,
+   "tip": "Pressed and glued.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q116",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L4: Cycling of Rocks",
+   "difficulty": "easy",
+   "q": "What is the series of changes between rock types?",
+   "choices": [
+    "Rock cycle",
+    "Water cycle",
+    "Life cycle",
+    "Carbon dating"
+   ],
+   "answer": 0,
+   "tip": "It goes on and on.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q117",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L4: Cycling of Rocks",
+   "difficulty": "easy",
+   "q": "What breaks rock into sediment?",
+   "choices": [
+    "Weathering",
+    "Cementation",
+    "Crystallization",
+    "Compaction"
+   ],
+   "answer": 0,
+   "tip": "At the surface.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q118",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L4: Cycling of Rocks",
+   "difficulty": "medium",
+   "q": "What can sedimentary rock become under heat and pressure?",
+   "choices": [
+    "Metamorphic rock",
+    "Lava directly",
+    "Sediment only",
+    "Air"
+   ],
+   "answer": 0,
+   "tip": "It does not melt.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q119",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L4: Cycling of Rocks",
+   "difficulty": "medium",
+   "q": "What must happen for rock to become magma?",
+   "choices": [
+    "It melts",
+    "It erodes",
+    "It is cemented",
+    "It is weathered"
+   ],
+   "answer": 0,
+   "tip": "Great heat.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q120",
+   "unit": "3rd Trimester",
+   "module": "Topic (7): Minerals and Rocks in the Geosphere",
+   "lesson": "L4: Cycling of Rocks",
+   "difficulty": "hard",
+   "q": "Can a metamorphic rock become sedimentary rock?",
+   "choices": [
+    "Yes, after weathering and cementing",
+    "No, never",
+    "Only on the Moon",
+    "Only by freezing"
+   ],
+   "answer": 0,
+   "tip": "Any rock can be broken down.",
+   "svg": "landforms"
+  },
+  {
+   "id": "g6_q121",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "easy",
+   "q": "What do we use our senses to make?",
+   "choices": [
+    "Observations",
+    "Laws",
+    "Theories",
+    "Controls"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q122",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "easy",
+   "q": "Which tool measures temperature?",
+   "choices": [
+    "Thermometer",
+    "Balance",
+    "Ruler",
+    "Stopwatch"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q123",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "easy",
+   "q": "What is the SI base unit of length?",
+   "choices": [
+    "Meter",
+    "Gram",
+    "Liter",
+    "Second"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q124",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "easy",
+   "q": "Which tool measures liquid volume?",
+   "choices": [
+    "Graduated cylinder",
+    "Balance",
+    "Compass",
+    "Thermometer"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q125",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "easy",
+   "q": "What should you wear to protect your eyes?",
+   "choices": [
+    "Safety goggles",
+    "Sandals",
+    "Headphones",
+    "A hat"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q126",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "medium",
+   "q": "What is a variable?",
+   "choices": [
+    "A factor that can change",
+    "A fixed law",
+    "A final answer",
+    "A lab tool"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q127",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "medium",
+   "q": "What are constants in an experiment?",
+   "choices": [
+    "Factors kept the same",
+    "Factors changed on purpose",
+    "Measured outcomes",
+    "Errors"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q128",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "medium",
+   "q": "Which is a qualitative observation?",
+   "choices": [
+    "The liquid is blue",
+    "The liquid is 20 mL",
+    "The mass is 5 g",
+    "It took 8 s"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q129",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "medium",
+   "q": "What does a conclusion do?",
+   "choices": [
+    "States what the evidence shows",
+    "Lists materials",
+    "Asks the first question",
+    "Names the tools"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q130",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "medium",
+   "q": "How do you find the mean of values?",
+   "choices": [
+    "Add them and divide by their number",
+    "Pick the largest",
+    "Pick the middle one",
+    "Subtract smallest from largest"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q131",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "hard",
+   "q": "What is the mean of 4, 6 and 11?",
+   "choices": [
+    "7",
+    "6",
+    "21",
+    "11"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q132",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "hard",
+   "q": "On which axis is the independent variable usually graphed?",
+   "choices": [
+    "Horizontal",
+    "Vertical",
+    "Neither",
+    "In the title"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q133",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "hard",
+   "q": "What can a scientific model do?",
+   "choices": [
+    "Represent something hard to study directly",
+    "Replace all evidence",
+    "Never be changed",
+    "Prove every idea"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q134",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "hard",
+   "q": "One result is far from all the others. What should you do?",
+   "choices": [
+    "Record it and investigate",
+    "Erase it silently",
+    "Copy it to all trials",
+    "Stop using data"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q135",
+   "unit": "1st Trimester",
+   "module": "Scientific Method",
+   "lesson": "Scientific Method",
+   "difficulty": "hard",
+   "q": "Two things rise together. What does this alone show?",
+   "choices": [
+    "They are correlated",
+    "One surely causes the other",
+    "Neither was measured",
+    "They are identical"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q136",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "easy",
+   "q": "What is the symbol for oxygen?",
+   "choices": [
+    "O",
+    "Ox",
+    "Og",
+    "Om"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q137",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "easy",
+   "q": "Which is an element?",
+   "choices": [
+    "Gold",
+    "Water",
+    "Salt water",
+    "Air"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q138",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "easy",
+   "q": "Which is a compound?",
+   "choices": [
+    "Table salt",
+    "Oxygen",
+    "Copper",
+    "Lemonade"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q139",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "easy",
+   "q": "What are two or more bonded atoms called?",
+   "choices": [
+    "Molecule",
+    "Mixture",
+    "Nucleus",
+    "Cell"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q140",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "easy",
+   "q": "What lists all known elements?",
+   "choices": [
+    "Periodic table",
+    "Food web",
+    "Weather map",
+    "Rock cycle"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q141",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "medium",
+   "q": "What is another name for a homogeneous mixture?",
+   "choices": [
+    "Solution",
+    "Element",
+    "Compound",
+    "Precipitate"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q142",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "medium",
+   "q": "How can the parts of a mixture be separated?",
+   "choices": [
+    "By physical methods",
+    "Only by nuclear reactions",
+    "They can never be",
+    "By naming them"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q143",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "medium",
+   "q": "What is the formula for water?",
+   "choices": [
+    "H2O",
+    "CO2",
+    "O2",
+    "NaCl"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q144",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "medium",
+   "q": "Which is a homogeneous mixture?",
+   "choices": [
+    "Sugar water",
+    "Vegetable soup",
+    "Sand and pebbles",
+    "Salad"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q145",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "medium",
+   "q": "How many atoms are in one CO2 molecule?",
+   "choices": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q146",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "hard",
+   "q": "How does a compound compare with its elements?",
+   "choices": [
+    "It can have very different properties",
+    "It is always identical",
+    "It has no mass",
+    "It is just a loose blend"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q147",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "hard",
+   "q": "Which is a pure substance?",
+   "choices": [
+    "Distilled water",
+    "Sea water",
+    "Soil",
+    "Milk"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q148",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "hard",
+   "q": "Which is chemically combined?",
+   "choices": [
+    "Carbon dioxide",
+    "Fruit punch",
+    "Iron mixed with sulfur unheated",
+    "Air"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q149",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "hard",
+   "q": "What makes elements different from each other?",
+   "choices": [
+    "The number of protons",
+    "The container",
+    "The temperature",
+    "The amount present"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q150",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L1: Describing and Classifying Matter",
+   "difficulty": "hard",
+   "q": "How is table salt different from salt water?",
+   "choices": [
+    "Salt is a compound, salt water a mixture",
+    "Both are elements",
+    "Salt is a mixture, salt water an element",
+    "Neither contains matter"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q151",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "easy",
+   "q": "Which unit measures mass?",
+   "choices": [
+    "Gram",
+    "Liter",
+    "Meter",
+    "Second"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q152",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "easy",
+   "q": "Which unit suits the volume of a drink?",
+   "choices": [
+    "Milliliter",
+    "Kilogram",
+    "Kilometer",
+    "Newton"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q153",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "easy",
+   "q": "What tool measures the length of a book?",
+   "choices": [
+    "Ruler",
+    "Balance",
+    "Thermometer",
+    "Barometer"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q154",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "easy",
+   "q": "How many grams are in 1 kilogram?",
+   "choices": [
+    "1000",
+    "100",
+    "10",
+    "10000"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q155",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "easy",
+   "q": "Which has volume?",
+   "choices": [
+    "A rock",
+    "A thought",
+    "A shadow",
+    "A number"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q156",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "medium",
+   "q": "How do you find a box's volume?",
+   "choices": [
+    "Length times width times height",
+    "Length plus width plus height",
+    "Mass divided by length",
+    "Length times two"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q157",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "medium",
+   "q": "How can you find an irregular object's volume?",
+   "choices": [
+    "Water displacement",
+    "Using a thermometer",
+    "Weighing it only",
+    "Timing its fall"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q158",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "medium",
+   "q": "Your mass on the Moon compared with Earth is what?",
+   "choices": [
+    "The same",
+    "Much less",
+    "Much more",
+    "Zero"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q159",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "medium",
+   "q": "What is the density of pure water in g per cubic cm?",
+   "choices": [
+    "1",
+    "10",
+    "0.1",
+    "100"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q160",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "medium",
+   "q": "Which object floats in water?",
+   "choices": [
+    "One with density 0.8 g per cubic cm",
+    "One with density 2.0",
+    "One with density 7.8",
+    "One with density 1.5"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q161",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "hard",
+   "q": "Mass is 40 g and volume 8 cubic cm. What is density?",
+   "choices": [
+    "5 g per cubic cm",
+    "320 g per cubic cm",
+    "32 g per cubic cm",
+    "0.2 g per cubic cm"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q162",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "hard",
+   "q": "Density is 2 g per cubic cm and volume 15 cubic cm. What is mass?",
+   "choices": [
+    "30 g",
+    "7.5 g",
+    "17 g",
+    "13 g"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q163",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "hard",
+   "q": "Water rises from 20 mL to 32 mL with a rock. Its volume is what?",
+   "choices": [
+    "12 cubic cm",
+    "52 cubic cm",
+    "32 cubic cm",
+    "20 cubic cm"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q164",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "hard",
+   "q": "You cut a pure iron bar in half. What happens to its density?",
+   "choices": [
+    "It stays the same",
+    "It halves",
+    "It doubles",
+    "It becomes zero"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q165",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L2: Measuring Matter",
+   "difficulty": "hard",
+   "q": "2.5 kg equals how many grams?",
+   "choices": [
+    "2500",
+    "250",
+    "25",
+    "25000"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q166",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "easy",
+   "q": "Which changes shape only?",
+   "choices": [
+    "Bending a wire",
+    "Burning a match",
+    "Baking bread",
+    "Rusting a nail"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q167",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "easy",
+   "q": "Which is a sign of chemical change?",
+   "choices": [
+    "New substance with new properties",
+    "A smaller piece",
+    "A new position",
+    "A new container"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q168",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "easy",
+   "q": "Dissolving sugar in water is what kind of change?",
+   "choices": [
+    "Physical",
+    "Chemical",
+    "Nuclear",
+    "No change at all"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q169",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "easy",
+   "q": "Rotting fruit is what kind of change?",
+   "choices": [
+    "Chemical",
+    "Physical",
+    "Only a shape change",
+    "Only a state change"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q170",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "easy",
+   "q": "Boiling water is what kind of change?",
+   "choices": [
+    "Physical",
+    "Chemical",
+    "Nuclear",
+    "Biological"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q171",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "medium",
+   "q": "What is the law about mass in reactions called?",
+   "choices": [
+    "Conservation of mass",
+    "Law of gravity",
+    "Law of inertia",
+    "Law of reflection"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q172",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "medium",
+   "q": "What reaction absorbs heat?",
+   "choices": [
+    "Endothermic",
+    "Exothermic",
+    "Physical only",
+    "Freezing"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q173",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "medium",
+   "q": "What is burning also called?",
+   "choices": [
+    "Combustion",
+    "Condensation",
+    "Sublimation",
+    "Filtration"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q174",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "medium",
+   "q": "Which needs oxygen to happen?",
+   "choices": [
+    "Rusting iron",
+    "Cutting cloth",
+    "Melting wax",
+    "Crushing ice"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q175",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "medium",
+   "q": "Mixing gives fizzing without heating. What likely happened?",
+   "choices": [
+    "A gas formed in a reaction",
+    "Water boiled",
+    "Ice melted",
+    "Nothing changed"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q176",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "hard",
+   "q": "A cold pack feels cold as it reacts. It is what?",
+   "choices": [
+    "Endothermic",
+    "Exothermic",
+    "A combustion",
+    "A melting of metal"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q177",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "hard",
+   "q": "12 g of carbon reacts with 32 g of oxygen completely. What mass of product?",
+   "choices": [
+    "44 g",
+    "20 g",
+    "32 g",
+    "384 g"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q178",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "hard",
+   "q": "Why can a burned log's ash weigh less than the log?",
+   "choices": [
+    "Gases escaped into the air",
+    "Atoms were destroyed",
+    "Fire removes mass forever",
+    "Ash has no atoms"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q179",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "hard",
+   "q": "Which color change shows a likely chemical change?",
+   "choices": [
+    "A cut apple browning",
+    "Mixing blue and yellow beads",
+    "Painting a wall",
+    "Wearing a new shirt"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q180",
+   "unit": "1st Trimester",
+   "module": "Topic (1): Introduction to Matter",
+   "lesson": "L3: Changes in Matter",
+   "difficulty": "hard",
+   "q": "What happens to atoms in a chemical change?",
+   "choices": [
+    "They are rearranged",
+    "They are destroyed",
+    "They become new elements",
+    "They stop moving"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q181",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "easy",
+   "q": "Which is a gas at room temperature?",
+   "choices": [
+    "Oxygen",
+    "Iron",
+    "Water",
+    "Wood"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q182",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "easy",
+   "q": "What is solid to liquid called?",
+   "choices": [
+    "Melting",
+    "Freezing",
+    "Boiling",
+    "Condensing"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q183",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "easy",
+   "q": "What is liquid to solid called?",
+   "choices": [
+    "Freezing",
+    "Melting",
+    "Evaporating",
+    "Subliming"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q184",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "easy",
+   "q": "Which has particles farthest apart?",
+   "choices": [
+    "Gas",
+    "Solid",
+    "Liquid",
+    "Ice"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q185",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "easy",
+   "q": "Which takes the shape of the bottom of a glass?",
+   "choices": [
+    "Liquid",
+    "Solid",
+    "Rock",
+    "Ice cube"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q186",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "medium",
+   "q": "How do particles in a solid move?",
+   "choices": [
+    "They vibrate in place",
+    "They fly freely",
+    "They do not move at all",
+    "They flow past each other"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q187",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "medium",
+   "q": "What is a liquid's resistance to flow?",
+   "choices": [
+    "Viscosity",
+    "Density",
+    "Pressure",
+    "Hardness"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q188",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "medium",
+   "q": "What pulls a water drop into a round shape?",
+   "choices": [
+    "Surface tension",
+    "Magnetism",
+    "Friction",
+    "Sound"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q189",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "medium",
+   "q": "Where does evaporation happen?",
+   "choices": [
+    "At the liquid's surface",
+    "Only at the bottom",
+    "Only inside solids",
+    "Only in a vacuum"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q190",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "medium",
+   "q": "What is the boiling point of water at sea level?",
+   "choices": [
+    "100 \u00b0C",
+    "0 \u00b0C",
+    "50 \u00b0C",
+    "212 \u00b0C"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q191",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "hard",
+   "q": "What happens to a balloon's gas volume when warmed at constant pressure?",
+   "choices": [
+    "It increases",
+    "It decreases",
+    "It becomes zero",
+    "It stays fixed"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q192",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "hard",
+   "q": "What is gas changing directly to solid?",
+   "choices": [
+    "Deposition",
+    "Sublimation",
+    "Condensation",
+    "Melting"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q193",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "hard",
+   "q": "What happens to temperature while pure ice melts?",
+   "choices": [
+    "It stays the same",
+    "It rises quickly",
+    "It falls quickly",
+    "It reaches 100 \u00b0C"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q194",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "hard",
+   "q": "Why does water boil at a lower temperature on a high mountain?",
+   "choices": [
+    "Air pressure is lower",
+    "Gravity is gone",
+    "Water has less mass",
+    "The air is warmer"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q195",
+   "unit": "1st Trimester",
+   "module": "Topic (2): Solid, Liquid, and Gases",
+   "lesson": "L1: States of Matter",
+   "difficulty": "hard",
+   "q": "At constant temperature, a gas's volume is doubled. Its pressure does what?",
+   "choices": [
+    "Halves",
+    "Doubles",
+    "Stays equal",
+    "Becomes zero"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "sci_method"
+  },
+  {
+   "id": "g6_q196",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "easy",
+   "q": "Which tool measures temperature?",
+   "choices": [
+    "Thermometer",
+    "Balance",
+    "Ruler",
+    "Compass"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q197",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "easy",
+   "q": "Faster particles usually mean what?",
+   "choices": [
+    "Higher temperature",
+    "Lower temperature",
+    "Less mass",
+    "No energy"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q198",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "easy",
+   "q": "Which is warmer?",
+   "choices": [
+    "40 \u00b0C",
+    "10 \u00b0C",
+    "0 \u00b0C",
+    "\u22125 \u00b0C"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q199",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "easy",
+   "q": "In which direction does heat flow by itself?",
+   "choices": [
+    "Hot to cold",
+    "Cold to hot",
+    "Only upward",
+    "Only sideways"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q200",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "easy",
+   "q": "What unit measures energy?",
+   "choices": [
+    "Joule",
+    "Meter",
+    "Gram",
+    "Liter"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q201",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "medium",
+   "q": "What is the total energy of particle motion and arrangement?",
+   "choices": [
+    "Thermal energy",
+    "Temperature",
+    "Density",
+    "Weight"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q202",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "medium",
+   "q": "Water boils at what Kelvin temperature at sea level?",
+   "choices": [
+    "373 K",
+    "100 K",
+    "273 K",
+    "212 K"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q203",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "medium",
+   "q": "What is 0 \u00b0C in Kelvin?",
+   "choices": [
+    "273 K",
+    "0 K",
+    "100 K",
+    "32 K"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q204",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "medium",
+   "q": "Which scale starts at absolute zero?",
+   "choices": [
+    "Kelvin",
+    "Celsius",
+    "Fahrenheit",
+    "Richter"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q205",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "medium",
+   "q": "At what Fahrenheit temperature does water freeze?",
+   "choices": [
+    "32",
+    "0",
+    "100",
+    "212"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q206",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "hard",
+   "q": "Two cups are at 60 \u00b0C. One holds more water. What is true?",
+   "choices": [
+    "The fuller cup has more thermal energy",
+    "The fuller cup is hotter",
+    "Both have equal energy",
+    "The smaller has more"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q207",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "hard",
+   "q": "What is 25 \u00b0C in Kelvin?",
+   "choices": [
+    "298 K",
+    "248 K",
+    "25 K",
+    "325 K"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q208",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "hard",
+   "q": "Ice is placed in a warm drink. What happens?",
+   "choices": [
+    "Heat flows from drink to ice",
+    "Cold flows into the drink",
+    "No energy moves",
+    "Ice heats the drink"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q209",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "hard",
+   "q": "How does cooling affect particle motion?",
+   "choices": [
+    "It slows",
+    "It speeds up",
+    "It is unchanged",
+    "It doubles"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q210",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L1: Thermal Energy, Heat and Temperature",
+   "difficulty": "hard",
+   "q": "Why can a spark at high temperature do little harm?",
+   "choices": [
+    "It has very little mass, so little thermal energy",
+    "It is actually cold",
+    "It has no particles",
+    "Heat cannot leave it"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q211",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "easy",
+   "q": "A spoon warming in soup shows what?",
+   "choices": [
+    "Conduction",
+    "Radiation only",
+    "Reflection",
+    "Condensation"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q212",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "easy",
+   "q": "Warmth felt from a campfire across a gap is mainly what?",
+   "choices": [
+    "Radiation",
+    "Conduction",
+    "Sound",
+    "Friction"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q213",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "easy",
+   "q": "Where can convection happen?",
+   "choices": [
+    "Liquids and gases",
+    "Only solids",
+    "Only empty space",
+    "Nowhere"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q214",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "easy",
+   "q": "Which needs no matter to travel?",
+   "choices": [
+    "Radiation",
+    "Conduction",
+    "Convection",
+    "All need matter"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q215",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "easy",
+   "q": "Walking barefoot on hot sand heats feet by what?",
+   "choices": [
+    "Conduction",
+    "Convection",
+    "Radiation only",
+    "Evaporation"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q216",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "medium",
+   "q": "What is the circular flow in heated fluid called?",
+   "choices": [
+    "Convection current",
+    "Electric current",
+    "Tide",
+    "Orbit"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q217",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "medium",
+   "q": "What does cooled fluid usually do?",
+   "choices": [
+    "Sinks",
+    "Rises",
+    "Vanishes",
+    "Becomes a solid at once"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q218",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "medium",
+   "q": "Which color absorbs the most sunlight?",
+   "choices": [
+    "Black",
+    "White",
+    "Silver",
+    "Yellow"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q219",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "medium",
+   "q": "Why are heaters often placed low in a room?",
+   "choices": [
+    "Warm air rises and circulates",
+    "Heat only travels down",
+    "Cold air rises when heated",
+    "Floors are gases"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q220",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "medium",
+   "q": "What does a shiny foil blanket mainly reduce?",
+   "choices": [
+    "Loss by radiation",
+    "Gravity",
+    "Sound",
+    "Mass"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q221",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "hard",
+   "q": "A vacuum flask's empty gap blocks what?",
+   "choices": [
+    "Conduction and convection",
+    "Radiation only",
+    "Gravity",
+    "Nothing"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q222",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "hard",
+   "q": "How does a particle pass energy in conduction?",
+   "choices": [
+    "By colliding with neighbors",
+    "By traveling across the whole object",
+    "By making light only",
+    "By losing its mass"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q223",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "hard",
+   "q": "Which transfer mainly heats a pot's water throughout?",
+   "choices": [
+    "Convection",
+    "Radiation",
+    "Reflection",
+    "Sublimation"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q224",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "hard",
+   "q": "Why does metal feel colder than wood at room temperature?",
+   "choices": [
+    "It draws heat from your hand faster",
+    "It is at a lower temperature",
+    "It makes cold",
+    "Wood produces heat"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q225",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L2: Heat Transfer",
+   "difficulty": "hard",
+   "q": "Sea breezes are an example of which transfer?",
+   "choices": [
+    "Convection",
+    "Conduction",
+    "Only radiation",
+    "None"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q226",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "easy",
+   "q": "Which is a poor conductor?",
+   "choices": [
+    "Wood",
+    "Copper",
+    "Iron",
+    "Gold"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q227",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "easy",
+   "q": "Why do pot handles often use plastic?",
+   "choices": [
+    "It conducts heat poorly",
+    "It conducts heat well",
+    "It makes heat",
+    "It is a metal"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q228",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "easy",
+   "q": "What happens to most materials when cooled?",
+   "choices": [
+    "They contract",
+    "They expand",
+    "They gain atoms",
+    "They boil"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q229",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "easy",
+   "q": "What does an insulator do?",
+   "choices": [
+    "Slows heat transfer",
+    "Speeds heat transfer",
+    "Creates heat",
+    "Removes mass"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q230",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "easy",
+   "q": "What keeps a person warm in winter?",
+   "choices": [
+    "A wool sweater trapping air",
+    "A metal shirt",
+    "A wet shirt",
+    "A thin foil-free net"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q231",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "medium",
+   "q": "What is the energy needed to raise 1 kg by 1 K called?",
+   "choices": [
+    "Specific heat",
+    "Density",
+    "Melting point",
+    "Viscosity"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q232",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "medium",
+   "q": "Which warms faster with equal mass and heating?",
+   "choices": [
+    "Metal",
+    "Water",
+    "Both the same",
+    "Neither"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q233",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "medium",
+   "q": "How does a liquid thermometer work?",
+   "choices": [
+    "The liquid expands when warmed",
+    "The glass melts",
+    "The liquid gains mass",
+    "The numbers move"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q234",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "medium",
+   "q": "Why do power lines sag more in summer?",
+   "choices": [
+    "They expand",
+    "They contract",
+    "They lose mass",
+    "Gravity grows"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q235",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "medium",
+   "q": "Which is best for the bottom of a pan?",
+   "choices": [
+    "Copper",
+    "Rubber",
+    "Foam",
+    "Glass wool"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q236",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "hard",
+   "q": "Why is water used to cool engines?",
+   "choices": [
+    "It has a high specific heat",
+    "It has no mass",
+    "It is an insulator of all heat",
+    "It cannot warm"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q237",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "hard",
+   "q": "A tight metal lid loosens in hot water. Why?",
+   "choices": [
+    "The metal expands",
+    "The jar gains mass",
+    "The metal shrinks",
+    "The water glues it"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q238",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "hard",
+   "q": "Why do double-pane windows save energy?",
+   "choices": [
+    "Trapped gas slows heat transfer",
+    "Glass makes heat",
+    "Two panes add light",
+    "They stop gravity"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q239",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "hard",
+   "q": "Water is unusual because from 4 \u00b0C to 0 \u00b0C it does what?",
+   "choices": [
+    "Expands",
+    "Contracts",
+    "Stays fixed",
+    "Boils"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  },
+  {
+   "id": "g6_q240",
+   "unit": "1st Trimester",
+   "module": "Topic (4): Thermal Energy",
+   "lesson": "L3: Heat and Materials",
+   "difficulty": "hard",
+   "q": "Equal masses get equal heat. Which rises least in temperature?",
+   "choices": [
+    "The one with highest specific heat",
+    "The one with lowest specific heat",
+    "All rise equally",
+    "The smallest number"
+   ],
+   "answer": 0,
+   "tip": "Think back to the key ideas in this lesson.",
+   "svg": "light_observe"
+  }
+ ]
+}

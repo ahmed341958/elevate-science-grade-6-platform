@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chutes &amp; Ladders — Elevate Science Grade 6</title>
+  <style>
+    :root {
+      --bg-1: #eef6ff; --bg-2: #dbeafe; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+      --border: #cbd5e1; --primary: #2563eb; --primary-dark: #1d4ed8; --success: #16a34a;
+      --danger: #dc2626; --gold: #f59e0b; --cell-0: #ffffff; --cell-1: #eff6ff;
+      --cell-2: #fefce8; --cell-3: #f0fdf4; --die-size: 110px; --die-half: 55px;
+    }
+    body[data-theme="forest"] { --bg-1: #ecfdf5; --bg-2: #d1fae5; --primary: #059669; --primary-dark: #047857; --cell-0: #ffffff; --cell-1: #ecfdf5; --cell-2: #fefce8; --cell-3: #f0fdf4; }
+    body[data-theme="sunset"] { --bg-1: #fff7ed; --bg-2: #ffedd5; --primary: #ea580c; --primary-dark: #c2410c; --cell-0: #ffffff; --cell-1: #fff7ed; --cell-2: #fef3c7; --cell-3: #fef2f2; }
+    body[data-theme="slate"]  { --bg-1: #f1f5f9; --bg-2: #cbd5e1; --primary: #334155; --primary-dark: #1e293b; --cell-0: #ffffff; --cell-1: #f8fafc; --cell-2: #f1f5f9; --cell-3: #e2e8f0; }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: linear-gradient(180deg, var(--bg-1), var(--bg-2)); padding: 16px; }
+    .app { max-width: 1280px; margin: 0 auto; }
+
+    header.topbar { background: var(--card); border: 2px solid #e2e8f0; border-radius: 18px; padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; font-weight: 900; font-size: 1.2rem; display: grid; place-items: center; flex-shrink: 0; }
+    .brand h1 { margin: 0; font-size: 1.22rem; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn { border: 1.5px solid var(--border); background: #f8fafc; color: var(--ink); border-radius: 12px; padding: 8px 12px; font-size: 0.86rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: transform 0.1s ease, background 0.15s ease; }
+    .btn:hover:not(:disabled) { background: #e2e8f0; }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { border: none; color: #fff; background: linear-gradient(180deg, var(--primary), var(--primary-dark)); box-shadow: 0 4px 0 rgba(15, 23, 42, 0.25); }
+    .btn-danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; border-radius: 9px; }
+
+    .setup-panel { max-width: 660px; margin: 20px auto; background: var(--card); border: 2px solid #e2e8f0; border-radius: 24px; padding: 26px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09); }
+    .setup-panel h2 { margin: 0 0 6px; font-size: 1.4rem; }
+    .setup-panel p { margin: 0 0 18px; color: var(--muted); font-size: 0.94rem; }
+    .field-group { margin-bottom: 16px; }
+    .field-group label.field-label { display: block; font-weight: 800; font-size: 0.9rem; margin-bottom: 7px; }
+    .select-input { width: 100%; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--border); font-size: 0.94rem; font-weight: 600; background: #fff; color: var(--ink); }
+    .count-pills, .preset-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { flex: 1; min-width: 90px; padding: 9px 10px; border-radius: 12px; border: 2px solid var(--border); background: #f8fafc; font-weight: 800; font-size: 0.88rem; cursor: pointer; text-align: center; }
+    .pill.active { border-color: var(--primary); background: #ecfdf5; color: var(--primary-dark); }
+
+    .player-inputs { display: grid; gap: 10px; }
+    .player-input-row { display: flex; align-items: center; gap: 10px; }
+    .color-dot { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #94a3b8; }
+    .player-input-row input { flex: 1; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--border); font-size: 0.94rem; }
+
+    .rule-grid { display: grid; gap: 10px; }
+    .rule-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; font-size: 0.9rem; font-weight: 600; }
+    .rule-toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0; }
+    .timer-select { padding: 6px 10px; border-radius: 9px; border: 1.5px solid var(--border); font-weight: 700; font-size: 0.86rem; background: #fff; }
+    .theme-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .theme-chip { padding: 6px 12px; border-radius: 999px; border: 2px solid var(--border); background: #fff; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+    .theme-chip.active { border-color: var(--primary); color: var(--primary-dark); background: #ecfdf5; }
+
+    .arena { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(330px, 0.78fr); gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .arena { grid-template-columns: 1fr; } }
+
+    .board-card { background: var(--card); border: 2px solid #e2e8f0; border-radius: 22px; padding: 14px; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08); }
+    .board-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 680px; margin: 0 auto; border-radius: 14px; overflow: hidden; border: 3px solid #1e293b; background: #fff; }
+    .board-grid { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); width: 100%; height: 100%; }
+    .cell { border: 1px solid rgba(148, 163, 184, 0.5); position: relative; padding: 3px 4px; display: flex; flex-direction: column; justify-content: space-between; user-select: none; }
+    .cell.c0 { background: var(--cell-0); } .cell.c1 { background: var(--cell-1); } .cell.c2 { background: var(--cell-2); } .cell.c3 { background: var(--cell-3); }
+    .cell.start-cell { background: #dcfce7; } .cell.goal-cell { background: linear-gradient(135deg, #fef08a, #fde047); }
+    .cell-num { font-size: clamp(0.62rem, 1.15vw, 0.85rem); font-weight: 800; color: #334155; line-height: 1; z-index: 2; }
+    .cell-tag { font-size: clamp(0.5rem, 0.9vw, 0.68rem); font-weight: 800; padding: 1px 4px; border-radius: 5px; align-self: flex-start; z-index: 2; line-height: 1.15; }
+    .cell-tag.ladder { background: rgba(22, 163, 74, 0.16); color: #15803d; }
+    .cell-tag.chute { background: rgba(220, 38, 38, 0.15); color: #b91c1c; }
+    .cell-tag.goal { background: #ca8a04; color: #fff; }
+    .cell-tag.start { background: rgba(22, 163, 74, 0.2); color: #166534; }
+    .overlay-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+
+    .side-panel { display: grid; gap: 14px; }
+    .panel-box { background: var(--card); border: 2px solid #e2e8f0; border-radius: 20px; padding: 18px; box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06); }
+    .turn-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .turn-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #eff6ff; border: 1.5px solid #bfdbfe; font-weight: 800; font-size: 0.92rem; color: var(--primary-dark); }
+    .status-banner { margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1.5px solid #e2e8f0; font-size: 0.92rem; font-weight: 600; color: #1e293b; min-height: 46px; display: flex; align-items: center; }
+    .status-banner.good { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .status-banner.warn { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+    .die-stage { height: 152px; display: grid; place-items: center; perspective: 580px; position: relative; margin-bottom: 14px; }
+    .die-shadow { position: absolute; bottom: 6px; width: 82px; height: 14px; border-radius: 50%; background: rgba(15, 23, 42, 0.16); filter: blur(3px); }
+    .cube { width: var(--die-size); height: var(--die-size); position: relative; transform-style: preserve-3d; transform: rotateX(-16deg) rotateY(22deg); transition: transform 0.65s cubic-bezier(0.22, 1.28, 0.36, 1); cursor: pointer; }
+    .face { position: absolute; width: var(--die-size); height: var(--die-size); background: linear-gradient(145deg, #ffffff, #f1f5f9); border: 2px solid #cbd5e1; border-radius: 18px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 15px; place-items: center; backface-visibility: hidden; }
+    .face-1 { transform: rotateY(0deg) translateZ(var(--die-half)); } .face-2 { transform: rotateY(90deg) translateZ(var(--die-half)); } .face-3 { transform: rotateX(90deg) translateZ(var(--die-half)); }
+    .face-4 { transform: rotateX(-90deg) translateZ(var(--die-half)); } .face-5 { transform: rotateY(-90deg) translateZ(var(--die-half)); } .face-6 { transform: rotateY(180deg) translateZ(var(--die-half)); }
+    .pip { width: 17px; height: 17px; border-radius: 50%; background: #1e293b; opacity: 0; }
+    .face-6 .pip { background: #dc2626; }
+    .face-1 .p5 { opacity: 1; width: 22px; height: 22px; }
+    .face-2 .p1, .face-2 .p9 { opacity: 1; }
+    .face-3 .p1, .face-3 .p5, .face-3 .p9 { opacity: 1; }
+    .face-4 .p1, .face-4 .p3, .face-4 .p7, .face-4 .p9 { opacity: 1; }
+    .face-5 .p1, .face-5 .p3, .face-5 .p5, .face-5 .p7, .face-5 .p9 { opacity: 1; }
+    .face-6 .p1, .face-6 .p3, .face-6 .p4, .face-6 .p6, .face-6 .p7, .face-6 .p9 { opacity: 1; }
+    .roll-pop { position: absolute; right: 8%; top: 4%; font-size: 4rem; font-weight: 900; color: #f59e0b; -webkit-text-stroke: 4px #fff; paint-order: stroke fill; transform: scale(0); pointer-events: none; z-index: 5; }
+    .roll-pop.show { animation: popNum 1s ease-out forwards; }
+    @keyframes popNum { 0% { transform: scale(0); opacity: 1; } 25% { transform: scale(1.3); opacity: 1; } 100% { transform: scale(0.9); opacity: 0; } }
+    .roll-btn { width: 100%; padding: 13px 18px; font-size: 1.05rem; border-radius: 14px; justify-content: center; }
+
+    .scoreboard { display: grid; gap: 8px; }
+    .score-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 12px; border: 1.5px solid #e2e8f0; background: #f8fafc; font-size: 0.9rem; }
+    .score-row.active { border-color: var(--primary); background: #ecfdf5; font-weight: 700; }
+    .score-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .score-meta { font-size: 0.75rem; color: var(--muted); font-weight: 600; display: block; }
+    .legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none; place-items: center; padding: 16px; z-index: 60; overflow-y: auto; }
+    .modal-backdrop.open { display: grid; }
+    .modal-card { width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; background: var(--card); border-radius: 22px; padding: 22px; box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28); border: 2px solid #e2e8f0; }
+    .modal-card.wide { max-width: 780px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .modal-head h2, .modal-head h3 { margin: 0; }
+    .modal-tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #eff6ff; color: var(--primary-dark); font-size: 0.8rem; font-weight: 800; }
+    .topic-badge { display: inline-block; margin-bottom: 6px; font-size: 0.78rem; font-weight: 800; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 2px 9px; border-radius: 999px; }
+    .timer-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; background: #f1f5f9; color: #0f172a; font-weight: 900; font-size: 0.88rem; border: 1.5px solid #cbd5e1; }
+    .timer-bar-wrap { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 10px 0 4px; }
+    .timer-bar { height: 100%; background: var(--primary); width: 100%; transition: width 0.25s linear; }
+
+    .question-text { font-size: 1.12rem; font-weight: 800; margin: 6px 0 12px; line-height: 1.45; }
+    .choices { display: grid; gap: 10px; }
+    .choice-btn { text-align: left; padding: 12px 14px; border-radius: 13px; border: 2px solid var(--border); background: #f8fafc; font-size: 0.98rem; font-weight: 700; cursor: pointer; }
+    .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: #ecfdf5; }
+    .choice-btn.correct { border-color: var(--success); background: #dcfce7; color: #14532d; }
+    .choice-btn.wrong { border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
+    .feedback-box { margin-top: 14px; padding: 11px 13px; border-radius: 12px; font-size: 0.92rem; font-weight: 600; display: none; }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: #f0fdf4; border: 1.5px solid #86efac; color: #166534; }
+    .feedback-box.bad { background: #fef2f2; border: 1.5px solid #fecaca; color: #991b1b; }
+    .hidden { display: none !important; }
+
+    .qbank-form { display: grid; gap: 8px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .qbank-form input, .qbank-form select { width: 100%; padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--border); font-family: inherit; font-size: 0.9rem; }
+    .qbank-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qbank-list { display: grid; gap: 8px; max-height: 290px; overflow-y: auto; padding-right: 4px; }
+    .qbank-item { border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; background: #fff; display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+    .qbank-item-meta { font-size: 0.76rem; color: var(--muted); font-weight: 700; margin-top: 3px; }
+    .share-textarea { width: 100%; min-height: 76px; padding: 10px; border-radius: 11px; border: 1.5px solid var(--border); font-family: ui-monospace, monospace; font-size: 0.8rem; background: #f8fafc; }
+    .stats-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 10px; }
+    .stats-table th, .stats-table td { border-bottom: 1px solid #e2e8f0; padding: 8px 6px; text-align: left; }
+
+    .board-stage { position: relative; max-width: 680px; margin: 0 auto; padding-top: 40px; }
+    .board-stage .board-wrap { max-width: none; margin: 0; }
+    .tokens-layer { position: absolute; left: 0; right: 0; top: 40px; bottom: 0; pointer-events: none; z-index: 6; }
+    .fx-layer { position: absolute; left: 0; right: 0; top: 40px; bottom: 0; pointer-events: none; z-index: 8; }
+    .cell-trophy { position: absolute; right: 4px; bottom: 2px; font-size: clamp(0.9rem, 2vw, 1.5rem); z-index: 2; }
+
+    .token { position: absolute; width: 6.3%; min-width: 24px; transform: translate(-50%, -100%); transition: left 0.34s cubic-bezier(0.3, 0.7, 0.3, 1), top 0.34s cubic-bezier(0.3, 0.7, 0.3, 1); pointer-events: none; }
+    .kid-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .token-tag { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%) scale(0.6); opacity: 0; transition: opacity 0.2s, transform 0.2s; padding: 2px 9px; border-radius: 999px; border: 2px solid #fff; color: #fff; font-weight: 800; font-size: clamp(0.55rem, 1.2vw, 0.8rem); white-space: nowrap; }
+    .token.active .token-tag { opacity: 1; transform: translateX(-50%) scale(1); }
+    .bubble { position: absolute; bottom: calc(100% + 28px); left: 50%; transform: translateX(-50%) scale(0.5); opacity: 0; background: #fff; border: 2px solid #1e293b; border-radius: 12px; padding: 3px 9px; font-weight: 800; font-size: clamp(0.6rem, 1.3vw, 0.9rem); color: #0f172a; white-space: nowrap; transition: opacity 0.18s, transform 0.18s; }
+    .bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+    .step-num { position: absolute; left: 50%; bottom: 100%; font-weight: 900; font-size: clamp(1rem, 2.6vw, 1.7rem); color: var(--c, #f59e0b); -webkit-text-stroke: 3px #fff; paint-order: stroke fill; animation: numFloat 0.8s ease-out forwards; }
+    @keyframes numFloat { from { transform: translate(-50%, 0) scale(0.5); opacity: 1; } to { transform: translate(-50%, -34px) scale(1); opacity: 0; } }
+    .player-card { display: flex; align-items: center; gap: 12px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 10px 12px; }
+    .player-card.need { border-color: #f87171; background: #fef2f2; }
+    .pc-avatar { width: 50px; flex-shrink: 0; }
+    .pc-main { flex: 1; display: grid; gap: 8px; min-width: 0; }
+    .pc-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    .pc-label { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .gender-toggle { display: flex; gap: 6px; }
+    .gbtn { padding: 7px 16px; border-radius: 999px; border: 2px solid var(--border); background: #fff; font-weight: 800; font-size: 0.9rem; cursor: pointer; }
+    .gbtn.boy.active { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
+    .gbtn.girl.active { background: #fce7f3; border-color: #ec4899; color: #be185d; }
+    .skin-picks { display: flex; align-items: center; gap: 5px; }
+    .skin { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #94a3b8; cursor: pointer; padding: 0; }
+    .skin.active { box-shadow: 0 0 0 3px var(--primary); }
+    .setup-error { display: none; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #fef2f2; border: 1.5px solid #fecaca; color: #991b1b; font-weight: 700; font-size: 0.9rem; }
+    .setup-error.show { display: block; }
+    .mini-kid { width: 20px; flex-shrink: 0; display: inline-block; }
+    .winner-kid { width: 120px; margin: 0 auto 4px; }
+  </style>
+</head>
+<body data-theme="forest">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">100</div>
+        <div>
+          <h1>Chutes &amp; Ladders — Elevate Science Grade 6</h1>
+          <p id="chapterMeta">Elevate Science Grade 6 · Loading 240 questions...</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <a class="btn" id="backToPortalBtn" href="index.html">← Back to Portal</a>
+        <button class="btn" id="editQuestionsBtn" type="button">Edit Questions</button>
+        <button class="btn" id="statsBtn" type="button">Stats</button>
+        <button class="btn" id="shareBtn" type="button">Share / Sync</button>
+        <button class="btn" id="soundBtn" type="button">Sound: On</button>
+        <button class="btn" id="newGameBtn" type="button">New Game</button>
+      </div>
+    </header>
+
+    <section class="setup-panel" id="setupPanel">
+      <h2>Set Up Players &amp; Rules</h2>
+      <p>Choose a trimester or lesson, pick 2 to 4 players or teams, and select <strong>Boy</strong> or <strong>Girl</strong> tokens.</p>
+
+      <div class="field-group">
+        <label class="field-label" for="trimesterSelect">Trimester Filter</label>
+        <select id="trimesterSelect" class="select-input">
+          <option value="ALL">All Trimesters (Mixed)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="lessonSelect">Lesson Filter</label>
+        <select id="lessonSelect" class="select-input">
+          <option value="ALL">All Lessons (Mixed)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Number of Players / Teams</label>
+        <div class="count-pills" id="countPills">
+          <button class="pill active" type="button" data-count="2">2 Players</button>
+          <button class="pill" type="button" data-count="3">3 Players</button>
+          <button class="pill" type="button" data-count="4">4 Players</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Player Names &amp; Characters</label>
+        <div class="player-inputs" id="playerInputs"></div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Game Rules</label>
+        <div class="rule-grid">
+          <div class="rule-box">
+            <label class="rule-toggle">
+              <input type="checkbox" id="requireAnswerCheck" checked />
+              Require a correct answer before moving the rolled spaces
+            </label>
+          </div>
+          <div class="rule-box">
+            <label class="rule-toggle">
+              <input type="checkbox" id="timerEnabledCheck" />
+              Enable question timer
+            </label>
+            <select id="timerSecondsSelect" class="timer-select" aria-label="Timer duration">
+              <option value="15">15 seconds</option>
+              <option value="30" selected>30 seconds</option>
+              <option value="45">45 seconds</option>
+              <option value="60">60 seconds</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Board Layout Preset</label>
+        <div class="preset-pills" id="layoutPills">
+          <button class="pill active" type="button" data-layout="classic">Classic (7L / 7C)</button>
+          <button class="pill" type="button" data-layout="easy">Easy (9L / 5C)</button>
+          <button class="pill" type="button" data-layout="challenge">Challenge (5L / 9C)</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Board Theme</label>
+        <div class="theme-row" id="themeRow">
+          <button class="theme-chip" type="button" data-theme="classic">Ocean Blue</button>
+          <button class="theme-chip active" type="button" data-theme="forest">Forest Green</button>
+          <button class="theme-chip" type="button" data-theme="sunset">Warm Sunset</button>
+          <button class="theme-chip" type="button" data-theme="slate">Clean Slate</button>
+        </div>
+      </div>
+
+      <div class="setup-error" id="setupError"></div>
+      <button class="btn btn-primary" id="startGameBtn" type="button" style="width:100%; padding:13px; font-size:1.05rem; justify-content:center;">Start Game</button>
+    </section>
+
+    <main class="arena hidden" id="gameArena">
+      <section class="board-card">
+        <div class="board-stage">
+          <div class="board-wrap" id="boardWrap">
+            <div class="board-grid" id="boardGrid"></div>
+            <svg class="overlay-svg" id="overlaySvg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+          </div>
+          <div class="tokens-layer" id="tokensLayer"></div>
+          <div class="fx-layer" id="fxLayer"></div>
+        </div>
+        <div class="legend">
+          <span><strong>Green Ladders:</strong> Climb up!</span>
+          <span><strong>Red Chutes:</strong> Slide down!</span>
+          <span id="layoutBadge"><strong>Layout:</strong> Classic</span>
+          <span><strong>Goal:</strong> Reach square 100</span>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="panel-box">
+          <div class="turn-header">
+            <span class="turn-pill" id="turnPill"><span class="mini-kid" id="turnKid"></span><span id="turnName">Player 1</span></span>
+            <span id="rollCountLabel" style="font-size:0.82rem; color:var(--muted); font-weight:700;">Round 1</span>
+          </div>
+          <div class="status-banner" id="statusBanner">Click Roll Die to start the turn!</div>
+          <div class="die-stage" id="dieStage">
+            <div class="cube" id="cube" role="button" tabindex="0" aria-label="Roll Die">
+              <div class="face face-1"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-2"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-3"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-4"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-5"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-6"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+            </div>
+            <div class="die-shadow"></div>
+            <div class="roll-pop" id="rollPop"></div>
+          </div>
+          <button class="btn btn-primary roll-btn" id="rollBtn" type="button">Roll Die</button>
+        </div>
+        <div class="panel-box">
+          <h3 style="margin:0 0 10px; font-size:1rem;">Standings</h3>
+          <div class="scoreboard" id="scoreboard"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="questionModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-tag" id="questionMeta">Rolled 4 — Answer to Move!</span>
+        <span class="timer-pill hidden" id="timerPill">30s</span>
+      </div>
+      <div class="timer-bar-wrap hidden" id="timerBarWrap"><div class="timer-bar" id="timerBar"></div></div>
+      <div id="questionTopic" class="topic-badge hidden"></div>
+      <div class="question-text" id="questionPrompt"></div>
+      <div class="choices" id="choicesBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="winnerModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:center;">
+      <div class="winner-kid" id="winnerKid"></div>
+      <span class="modal-tag" style="background:#fef3c7; color:#92400e;">Victory!</span>
+      <h2 id="winnerTitle" style="margin:8px 0; font-size:1.6rem;">Player 1 Wins!</h2>
+      <p id="winnerSub" style="color:var(--muted); margin:0 0 14px;">Reached Square 100!</p>
+      <div id="winnerStatsSummary"></div>
+      <div style="display:flex; justify-content:center; gap:10px; margin-top:16px; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="playAgainBtn" type="button">Play Again</button>
+        <button class="btn" id="winnerNewSetupBtn" type="button">Back to Setup</button>
+        <a class="btn" href="index.html">← Back to Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="qbankModal" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3>Editable Question Bank</h3>
+        <button class="btn btn-sm" type="button" data-close="qbankModal">Close</button>
+      </div>
+      <div class="qbank-form">
+        <input type="text" id="qbPrompt" placeholder="Question prompt" />
+        <div class="qbank-grid2">
+          <input type="text" id="qbC0" placeholder="Choice A" />
+          <input type="text" id="qbC1" placeholder="Choice B" />
+          <input type="text" id="qbC2" placeholder="Choice C" />
+          <input type="text" id="qbC3" placeholder="Choice D" />
+        </div>
+        <div class="qbank-grid2">
+          <select id="qbAnswer"><option value="0">Correct: A</option><option value="1">Correct: B</option><option value="2">Correct: C</option><option value="3">Correct: D</option></select>
+          <input type="text" id="qbTopic" placeholder="Lesson / Topic" />
+        </div>
+        <input type="text" id="qbTip" placeholder="Short explanation / hint" />
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" type="button" id="qbAddBtn">Add Question</button>
+          <button class="btn btn-sm" type="button" id="qbExportBtn">Export JSON</button>
+          <button class="btn btn-danger btn-sm" type="button" id="qbResetBtn">Reload questions.json</button>
+        </div>
+      </div>
+      <div style="font-size:0.84rem; color:var(--muted); margin-bottom:8px; font-weight:700;" id="qbCountLabel"></div>
+      <div class="qbank-list" id="qbList"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="statsModal" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="modal-head"><h3>Classroom Match Stats</h3><button class="btn btn-sm" type="button" data-close="statsModal">Close</button></div>
+      <div id="statsBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Share / Sync Game Link</h3><button class="btn btn-sm" type="button" data-close="shareModal">Close</button></div>
+      <textarea id="shareLinkBox" class="share-textarea" readonly></textarea>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn btn-primary btn-sm" type="button" id="copyShareBtn">Copy Link</button>
+        <span id="copyConfirm" style="font-size:0.85rem; color:var(--success); font-weight:700; align-self:center;"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY_QUESTIONS = "cl_elevate_science_g6_questions_v3";
+      const PLAYER_COLORS = ["#2563eb", "#dc2626", "#16a34a", "#9333ea"];
+      const BOARD_PRESETS = {
+        classic:   { label: "Classic",   ladders: { 4: 25, 13: 46, 22: 58, 33: 68, 42: 79, 54: 88, 62: 96 }, chutes: { 27: 7, 39: 18, 49: 11, 65: 35, 76: 44, 89: 53, 98: 64 } },
+        easy:      { label: "Easy",      ladders: { 3: 24, 9: 31, 18: 45, 28: 55, 36: 62, 47: 74, 59: 83, 66: 89, 72: 94 }, chutes: { 29: 12, 48: 30, 64: 43, 81: 60, 95: 73 } },
+        challenge: { label: "Challenge", ladders: { 6: 27, 21: 42, 38: 61, 52: 73, 70: 91 }, chutes: { 19: 5, 32: 11, 44: 23, 56: 28, 67: 37, 78: 46, 85: 51, 93: 63, 98: 58 } }
+      };
+      const FACE_ROTATIONS = { 1:{x:0,y:0}, 2:{x:0,y:-90}, 3:{x:-90,y:0}, 4:{x:90,y:0}, 5:{x:0,y:90}, 6:{x:0,y:180} };
+      const FALLBACK_QUESTIONS = [{"id": "g6_q1", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "easy", "q": "What should a scientific question be?", "choices": ["Testable", "A matter of taste", "Already answered by opinion", "Impossible to measure"], "answer": 0, "tip": "You can investigate it.", "svg": "sci_method"}, {"id": "g6_q2", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "easy", "q": "What is a proposed, testable explanation?", "choices": ["Hypothesis", "Conclusion", "Data table", "Law of taste"], "answer": 0, "tip": "It comes before the test.", "svg": "sci_method"}, {"id": "g6_q3", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "medium", "q": "Which data are quantitative?", "choices": ["The plant is 15 cm tall", "The leaf is dark green", "The flower smells sweet", "The stem feels rough"], "answer": 0, "tip": "Quantity means numbers.", "svg": "sci_method"}, {"id": "g6_q4", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "medium", "q": "What is the purpose of a control group?", "choices": ["To give a comparison", "To change every variable", "To hide results", "To replace trials"], "answer": 0, "tip": "It lacks the tested change.", "svg": "sci_method"}, {"id": "g6_q5", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "hard", "q": "The data do not support your hypothesis. What should you do?", "choices": ["Report them honestly and rethink", "Change the numbers", "Delete the trials", "Claim it was right"], "answer": 0, "tip": "Science follows evidence.", "svg": "sci_method"}, {"id": "g6_q6", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "easy", "q": "What is made of only one kind of atom?", "choices": ["Element", "Mixture", "Solution", "Compound"], "answer": 0, "tip": "Gold is one.", "svg": "sci_method"}, {"id": "g6_q7", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "easy", "q": "What has two or more elements chemically joined?", "choices": ["Compound", "Element", "Mixture", "Atom"], "answer": 0, "tip": "Water is one.", "svg": "sci_method"}, {"id": "g6_q8", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "medium", "q": "Which is a mixture?", "choices": ["Air", "Oxygen", "Iron", "Carbon dioxide"], "answer": 0, "tip": "Its parts are not bonded.", "svg": "sci_method"}, {"id": "g6_q9", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "medium", "q": "What is the basic particle of an element?", "choices": ["Atom", "Cell", "Grain", "Rock"], "answer": 0, "tip": "Very tiny.", "svg": "sci_method"}, {"id": "g6_q10", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "hard", "q": "Which is a heterogeneous mixture?", "choices": ["Trail mix", "Salt water", "Pure water", "Copper wire"], "answer": 0, "tip": "You can see the different parts.", "svg": "sci_method"}, {"id": "g6_q11", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "easy", "q": "What is the amount of matter in an object?", "choices": ["Mass", "Weight", "Volume", "Density"], "answer": 0, "tip": "Measured in grams.", "svg": "sci_method"}, {"id": "g6_q12", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "easy", "q": "What is the force of gravity on an object?", "choices": ["Weight", "Mass", "Volume", "Density"], "answer": 0, "tip": "Measured in newtons.", "svg": "sci_method"}, {"id": "g6_q13", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "medium", "q": "What is the formula for density?", "choices": ["Mass divided by volume", "Volume divided by mass", "Mass times volume", "Mass plus volume"], "answer": 0, "tip": "Grams per cubic centimeter.", "svg": "sci_method"}, {"id": "g6_q14", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "medium", "q": "A 3 cm by 2 cm by 4 cm block has what volume?", "choices": ["24 cubic cm", "9 cubic cm", "14 cubic cm", "12 cubic cm"], "answer": 0, "tip": "Multiply all three.", "svg": "sci_method"}, {"id": "g6_q15", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "hard", "q": "An object has a mass of 30 g and volume of 10 cubic cm. What is its density?", "choices": ["3 g per cubic cm", "300 g per cubic cm", "20 g per cubic cm", "0.3 g per cubic cm"], "answer": 0, "tip": "Divide mass by volume.", "svg": "sci_method"}, {"id": "g6_q16", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "easy", "q": "Which is a physical change?", "choices": ["Melting ice", "Burning wood", "Rusting nails", "Digesting food"], "answer": 0, "tip": "Same substance.", "svg": "sci_method"}, {"id": "g6_q17", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "easy", "q": "Which is a chemical change?", "choices": ["Burning paper", "Tearing paper", "Folding paper", "Wetting paper"], "answer": 0, "tip": "New substances form.", "svg": "sci_method"}, {"id": "g6_q18", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "medium", "q": "What is conserved in a chemical reaction?", "choices": ["Mass", "Color", "Shape", "State"], "answer": 0, "tip": "Atoms are rearranged.", "svg": "sci_method"}, {"id": "g6_q19", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "medium", "q": "What is a reaction that releases heat called?", "choices": ["Exothermic", "Endothermic", "Physical", "Neutral"], "answer": 0, "tip": "Exo means out.", "svg": "sci_method"}, {"id": "g6_q20", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "hard", "q": "A sealed bag holds 50 g of reactants. After reacting, what is its mass?", "choices": ["50 g", "Less than 50 g", "More than 50 g", "0 g"], "answer": 0, "tip": "Nothing gets in or out.", "svg": "sci_method"}, {"id": "g6_q21", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "easy", "q": "Which state has a definite shape and volume?", "choices": ["Solid", "Liquid", "Gas", "Plasma"], "answer": 0, "tip": "Like a book.", "svg": "sci_method"}, {"id": "g6_q22", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "easy", "q": "Which has a definite volume but no definite shape?", "choices": ["Liquid", "Solid", "Gas", "Ice"], "answer": 0, "tip": "It flows.", "svg": "sci_method"}, {"id": "g6_q23", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "medium", "q": "What is the change from gas to liquid?", "choices": ["Condensation", "Evaporation", "Sublimation", "Melting"], "answer": 0, "tip": "Drops on a cold glass.", "svg": "sci_method"}, {"id": "g6_q24", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "medium", "q": "What is a solid changing directly to gas?", "choices": ["Sublimation", "Condensation", "Freezing", "Boiling"], "answer": 0, "tip": "Dry ice does it.", "svg": "sci_method"}, {"id": "g6_q25", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "hard", "q": "A sealed gas is squeezed at constant temperature. What happens to its pressure?", "choices": ["It increases", "It decreases", "It stays zero", "It disappears"], "answer": 0, "tip": "Particles hit the walls more often.", "svg": "sci_method"}, {"id": "g6_q26", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "easy", "q": "What measures the average kinetic energy of particles?", "choices": ["Temperature", "Mass", "Volume", "Density"], "answer": 0, "tip": "Use a thermometer.", "svg": "light_observe"}, {"id": "g6_q27", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "easy", "q": "What is energy moving from warmer to cooler matter?", "choices": ["Heat", "Weight", "Motion", "Sound"], "answer": 0, "tip": "It flows one way on its own.", "svg": "light_observe"}, {"id": "g6_q28", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "medium", "q": "At what Celsius temperature does pure water freeze at sea level?", "choices": ["0", "32", "100", "273"], "answer": 0, "tip": "32 is the Fahrenheit value.", "svg": "light_observe"}, {"id": "g6_q29", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "medium", "q": "What is absolute zero on the Kelvin scale?", "choices": ["0 K", "100 K", "273 K", "373 K"], "answer": 0, "tip": "The lowest possible.", "svg": "light_observe"}, {"id": "g6_q30", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "hard", "q": "Which has more thermal energy at the same temperature?", "choices": ["A full bathtub", "A cup of water", "Both the same", "Neither has any"], "answer": 0, "tip": "More particles.", "svg": "light_observe"}, {"id": "g6_q31", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "easy", "q": "Which transfer happens by direct contact?", "choices": ["Conduction", "Convection", "Radiation", "Reflection"], "answer": 0, "tip": "Touching.", "svg": "light_observe"}, {"id": "g6_q32", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "easy", "q": "How does the Sun's energy reach Earth?", "choices": ["Radiation", "Conduction", "Convection", "Friction"], "answer": 0, "tip": "Space is nearly empty.", "svg": "light_observe"}, {"id": "g6_q33", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "medium", "q": "Which transfer is by moving fluids?", "choices": ["Convection", "Conduction", "Radiation", "Insulation"], "answer": 0, "tip": "Think of boiling soup.", "svg": "light_observe"}, {"id": "g6_q34", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "medium", "q": "Why does warm air rise?", "choices": ["It is less dense", "It is heavier", "It has no particles", "Gravity skips it"], "answer": 0, "tip": "Particles spread apart.", "svg": "light_observe"}, {"id": "g6_q35", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "hard", "q": "Two objects touch until their temperatures match. What is this?", "choices": ["Thermal equilibrium", "Absolute zero", "Combustion", "Sublimation"], "answer": 0, "tip": "Net heat flow stops.", "svg": "light_observe"}, {"id": "g6_q36", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "easy", "q": "Which is a good insulator?", "choices": ["Foam", "Copper", "Aluminum", "Silver"], "answer": 0, "tip": "It traps air.", "svg": "light_observe"}, {"id": "g6_q37", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "easy", "q": "Which is a good conductor?", "choices": ["Metal", "Wool", "Wood", "Plastic"], "answer": 0, "tip": "Pans are made of it.", "svg": "light_observe"}, {"id": "g6_q38", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "medium", "q": "What happens to most materials when heated?", "choices": ["They expand", "They shrink", "They lose mass", "They vanish"], "answer": 0, "tip": "Particles move apart.", "svg": "light_observe"}, {"id": "g6_q39", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "medium", "q": "Which needs more heat to warm up: a material with high or low specific heat?", "choices": ["High specific heat", "Low specific heat", "Both the same", "Neither needs heat"], "answer": 0, "tip": "Equal masses, same rise.", "svg": "light_observe"}, {"id": "g6_q40", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "hard", "q": "Why do bridges have expansion gaps?", "choices": ["To allow for expansion in heat", "To let cars bounce", "To save paint", "To stop radiation"], "answer": 0, "tip": "Hot days lengthen metal.", "svg": "light_observe"}, {"id": "g6_q41", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L1: Energy, Motion, Forces and Work", "difficulty": "easy", "q": "What is a push or a pull?", "choices": ["Force", "Energy", "Speed", "Mass"], "answer": 0, "tip": "Measured in newtons.", "svg": "light_observe"}, {"id": "g6_q42", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L1: Energy, Motion, Forces and Work", "difficulty": "easy", "q": "What is the ability to do work?", "choices": ["Energy", "Force", "Distance", "Time"], "answer": 0, "tip": "Measured in joules.", "svg": "light_observe"}, {"id": "g6_q43", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L1: Energy, Motion, Forces and Work", "difficulty": "medium", "q": "When is work done on an object?", "choices": ["A force moves it in the force's direction", "You push a wall that stays still", "An object rests on a table", "You only think about it"], "answer": 0, "tip": "Movement is needed.", "svg": "light_observe"}, {"id": "g6_q44", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L1: Energy, Motion, Forces and Work", "difficulty": "medium", "q": "A 10 N force moves a box 3 m in its direction. How much work is done?", "choices": ["30 J", "13 J", "7 J", "3 J"], "answer": 0, "tip": "Force times distance.", "svg": "light_observe"}, {"id": "g6_q45", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L1: Energy, Motion, Forces and Work", "difficulty": "hard", "q": "Balanced forces act on a moving puck. What happens?", "choices": ["It keeps the same velocity", "It must stop at once", "It speeds up", "It turns"], "answer": 0, "tip": "No net force.", "svg": "light_observe"}, {"id": "g6_q46", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L2: Kinetic Energy and Potential", "difficulty": "easy", "q": "What is the energy of motion?", "choices": ["Kinetic", "Potential", "Chemical", "Nuclear"], "answer": 0, "tip": "Moving things.", "svg": "light_observe"}, {"id": "g6_q47", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L2: Kinetic Energy and Potential", "difficulty": "easy", "q": "What is stored energy due to position?", "choices": ["Potential", "Kinetic", "Sound", "Light"], "answer": 0, "tip": "A rock on a cliff.", "svg": "light_observe"}, {"id": "g6_q48", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L2: Kinetic Energy and Potential", "difficulty": "medium", "q": "Which has the most gravitational potential energy?", "choices": ["A ball on a high shelf", "The same ball on the floor", "The same ball on a low step", "All are equal"], "answer": 0, "tip": "Height matters.", "svg": "light_observe"}, {"id": "g6_q49", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L2: Kinetic Energy and Potential", "difficulty": "medium", "q": "If speed doubles, kinetic energy becomes how many times larger?", "choices": ["4", "2", "8", "1"], "answer": 0, "tip": "Speed is squared.", "svg": "light_observe"}, {"id": "g6_q50", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L2: Kinetic Energy and Potential", "difficulty": "hard", "q": "Where is a swinging pendulum fastest?", "choices": ["At the lowest point", "At the highest point", "At both ends", "It never changes"], "answer": 0, "tip": "Potential becomes kinetic.", "svg": "light_observe"}, {"id": "g6_q51", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L3: Other Forms of Energy", "difficulty": "easy", "q": "What energy is stored in chemical bonds?", "choices": ["Chemical", "Sound", "Light", "Kinetic only"], "answer": 0, "tip": "Food and fuel.", "svg": "light_observe"}, {"id": "g6_q52", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L3: Other Forms of Energy", "difficulty": "easy", "q": "What energy do vibrations carry to your ears?", "choices": ["Sound", "Nuclear", "Chemical", "Gravitational"], "answer": 0, "tip": "You hear it.", "svg": "light_observe"}, {"id": "g6_q53", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L3: Other Forms of Energy", "difficulty": "medium", "q": "What energy is stored in an atom's nucleus?", "choices": ["Nuclear", "Chemical", "Elastic", "Sound"], "answer": 0, "tip": "Used in power plants.", "svg": "light_observe"}, {"id": "g6_q54", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L3: Other Forms of Energy", "difficulty": "medium", "q": "What energy does a stretched rubber band store?", "choices": ["Elastic potential", "Nuclear", "Light", "Sound"], "answer": 0, "tip": "It snaps back.", "svg": "light_observe"}, {"id": "g6_q55", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L3: Other Forms of Energy", "difficulty": "hard", "q": "Which is electromagnetic energy?", "choices": ["Visible light", "A drum beat", "A stretched spring", "A rolling ball"], "answer": 0, "tip": "It can cross space.", "svg": "light_observe"}, {"id": "g6_q56", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L4: Energy Change and Conservation", "difficulty": "easy", "q": "What does the law of conservation of energy say?", "choices": ["Energy is not created or destroyed", "Energy always disappears", "Energy is made from nothing", "Energy never changes form"], "answer": 0, "tip": "The total stays the same.", "svg": "light_observe"}, {"id": "g6_q57", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L4: Energy Change and Conservation", "difficulty": "easy", "q": "A toaster changes electrical energy mainly into what?", "choices": ["Thermal", "Nuclear", "Chemical", "Elastic"], "answer": 0, "tip": "Bread gets hot.", "svg": "light_observe"}, {"id": "g6_q58", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L4: Energy Change and Conservation", "difficulty": "medium", "q": "What change happens in a car engine?", "choices": ["Chemical to thermal to motion", "Light to nuclear", "Sound to chemical", "Motion to fuel"], "answer": 0, "tip": "Fuel burns.", "svg": "light_observe"}, {"id": "g6_q59", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L4: Energy Change and Conservation", "difficulty": "medium", "q": "Where does the \"lost\" energy of a sliding box go?", "choices": ["Into thermal energy", "It is destroyed", "Into mass of air only", "Nowhere"], "answer": 0, "tip": "Friction warms things.", "svg": "light_observe"}, {"id": "g6_q60", "unit": "2nd Trimester", "module": "Topic (3): Energy", "lesson": "L4: Energy Change and Conservation", "difficulty": "hard", "q": "A falling ball has 20 J of potential energy at the top. Ignoring air, what is its kinetic energy just before landing?", "choices": ["20 J", "0 J", "10 J", "40 J"], "answer": 0, "tip": "It all converts.", "svg": "light_observe"}, {"id": "g6_q61", "unit": "2nd Trimester", "module": "Topic (5): Introduction to Earth's Systems", "lesson": "L1: Matter and Energy in Earth's System", "difficulty": "easy", "q": "What is Earth's main energy source for surface processes?", "choices": ["The Sun", "The Moon", "The wind", "Coal"], "answer": 0, "tip": "It drives weather.", "svg": "landforms"}, {"id": "g6_q62", "unit": "2nd Trimester", "module": "Topic (5): Introduction to Earth's Systems", "lesson": "L1: Matter and Energy in Earth's System", "difficulty": "easy", "q": "How many main spheres are often used to describe Earth?", "choices": ["Four", "One", "Two", "Ten"], "answer": 0, "tip": "Geo, hydro, atmo, bio.", "svg": "landforms"}, {"id": "g6_q63", "unit": "2nd Trimester", "module": "Topic (5): Introduction to Earth's Systems", "lesson": "L1: Matter and Energy in Earth's System", "difficulty": "medium", "q": "What drives the movement of Earth's plates?", "choices": ["Heat from inside Earth", "Sunlight on rocks", "Ocean tides", "Wind"], "answer": 0, "tip": "Internal energy.", "svg": "landforms"}, {"id": "g6_q64", "unit": "2nd Trimester", "module": "Topic (5): Introduction to Earth's Systems", "lesson": "L1: Matter and Energy in Earth's System", "difficulty": "medium", "q": "A volcano releasing gases links which spheres?", "choices": ["Geosphere and atmosphere", "Biosphere and hydrosphere only", "Only the geosphere", "Only the biosphere"], "answer": 0, "tip": "Rock and air.", "svg": "landforms"}, {"id": "g6_q65", "unit": "2nd Trimester", "module": "Topic (5): Introduction to Earth's Systems", "lesson": "L1: Matter and Energy in Earth's System", "difficulty": "hard", "q": "What is a change that reduces its own cause called?", "choices": ["Negative feedback", "Positive feedback", "Erosion", "Radiation"], "answer": 0, "tip": "It keeps balance.", "svg": "landforms"}, {"id": "g6_q66", "unit": "2nd Trimester", "module": "Topic (5): Introduction to Earth's Systems", "lesson": "L3: The Hydrosphere", "difficulty": "easy", "q": "What does the hydrosphere include?", "choices": ["All of Earth's water", "Only rocks", "Only gases", "Only animals"], "answer": 0, "tip": "Hydro means water.", "svg": "landforms"}, {"id": "g6_q67", "unit": "2nd Trimester", "module": "Topic (5): Introduction to Earth's Systems", "lesson": "L3: The Hydrosphere", "difficulty": "easy", "q": "Where is most of Earth's water?", "choices": ["In the ocean", "In rivers", "In clouds", "Underground"], "answer": 0, "tip": "About 97 percent.", "svg": "landforms"}, {"id": "g6_q68", "unit": "2nd Trimester", "module": "Topic (5): Introduction to Earth's Systems", "lesson": "L3: The Hydrosphere", "difficulty": "medium", "q": "What is the area drained by a river and its branches?", "choices": ["Watershed", "Aquifer", "Glacier", "Estuary"], "answer": 0, "tip": "Water sheds into it.", "svg": "landforms"}, {"id": "g6_q69", "unit": "2nd Trimester", "module": "Topic (5): Introduction to Earth's Systems", "lesson": "L3: The Hydrosphere", "difficulty": "medium", "q": "What is a rock layer that holds and passes water?", "choices": ["Aquifer", "Watershed", "Delta", "Trench"], "answer": 0, "tip": "Wells tap it.", "svg": "landforms"}, {"id": "g6_q70", "unit": "2nd Trimester", "module": "Topic (5): Introduction to Earth's Systems", "lesson": "L3: The Hydrosphere", "difficulty": "hard", "q": "Where does river water mix with salt water?", "choices": ["Estuary", "Glacier", "Spring", "Aquifer"], "answer": 0, "tip": "At a river's mouth.", "svg": "landforms"}, {"id": "g6_q71", "unit": "2nd Trimester", "module": "Topic (6): Weather in the Atmosphere", "lesson": "L1: The Atmosphere Around You", "difficulty": "easy", "q": "What is the most common gas in air?", "choices": ["Nitrogen", "Oxygen", "Argon", "Carbon dioxide"], "answer": 0, "tip": "About 78 percent.", "svg": "weather_types"}, {"id": "g6_q72", "unit": "2nd Trimester", "module": "Topic (6): Weather in the Atmosphere", "lesson": "L1: The Atmosphere Around You", "difficulty": "easy", "q": "In which layer does most weather happen?", "choices": ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], "answer": 0, "tip": "The lowest one.", "svg": "weather_types"}, {"id": "g6_q73", "unit": "2nd Trimester", "module": "Topic (6): Weather in the Atmosphere", "lesson": "L1: The Atmosphere Around You", "difficulty": "medium", "q": "Which layer holds most of the ozone?", "choices": ["Stratosphere", "Troposphere", "Mesosphere", "Exosphere"], "answer": 0, "tip": "It blocks UV.", "svg": "weather_types"}, {"id": "g6_q74", "unit": "2nd Trimester", "module": "Topic (6): Weather in the Atmosphere", "lesson": "L1: The Atmosphere Around You", "difficulty": "medium", "q": "What happens to air pressure as you go higher?", "choices": ["It decreases", "It increases", "It stays the same", "It doubles"], "answer": 0, "tip": "Less air is above you.", "svg": "weather_types"}, {"id": "g6_q75", "unit": "2nd Trimester", "module": "Topic (6): Weather in the Atmosphere", "lesson": "L1: The Atmosphere Around You", "difficulty": "hard", "q": "What tool measures air pressure?", "choices": ["Barometer", "Thermometer", "Anemometer", "Rain gauge"], "answer": 0, "tip": "Baro means weight.", "svg": "weather_types"}, {"id": "g6_q76", "unit": "2nd Trimester", "module": "Topic (6): Weather in the Atmosphere", "lesson": "L2: Water in the Atmosphere", "difficulty": "easy", "q": "What is the amount of water vapor in air called?", "choices": ["Humidity", "Pressure", "Wind", "Density"], "answer": 0, "tip": "Damp days have more.", "svg": "weather_types"}, {"id": "g6_q77", "unit": "2nd Trimester", "module": "Topic (6): Weather in the Atmosphere", "lesson": "L2: Water in the Atmosphere", "difficulty": "easy", "q": "What are clouds made of?", "choices": ["Tiny water drops or ice crystals", "Smoke only", "Pure oxygen", "Dust only"], "answer": 0, "tip": "Condensed water.", "svg": "weather_types"}, {"id": "g6_q78", "unit": "2nd Trimester", "module": "Topic (6): Weather in the Atmosphere", "lesson": "L2: Water in the Atmosphere", "difficulty": "medium", "q": "What is the temperature at which condensation begins?", "choices": ["Dew point", "Boiling point", "Melting point", "Absolute zero"], "answer": 0, "tip": "Dew forms.", "svg": "weather_types"}, {"id": "g6_q79", "unit": "2nd Trimester", "module": "Topic (6): Weather in the Atmosphere", "lesson": "L2: Water in the Atmosphere", "difficulty": "medium", "q": "Which cloud is thin, high and wispy?", "choices": ["Cirrus", "Cumulus", "Stratus", "Fog"], "answer": 0, "tip": "Made of ice.", "svg": "weather_types"}, {"id": "g6_q80", "unit": "2nd Trimester", "module": "Topic (6): Weather in the Atmosphere", "lesson": "L2: Water in the Atmosphere", "difficulty": "hard", "q": "Air holds half the water vapor it can. What is its relative humidity?", "choices": ["50 percent", "5 percent", "100 percent", "200 percent"], "answer": 0, "tip": "Compare with the maximum.", "svg": "weather_types"}, {"id": "g6_q81", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L1: Living Things", "difficulty": "easy", "q": "What is the basic unit of life?", "choices": ["Cell", "Atom", "Organ", "Tissue"], "answer": 0, "tip": "All organisms have them.", "svg": "plant_parts"}, {"id": "g6_q82", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L1: Living Things", "difficulty": "easy", "q": "Which is a trait of all living things?", "choices": ["They reproduce", "They walk", "They make their own food", "They have leaves"], "answer": 0, "tip": "Think of new offspring.", "svg": "plant_parts"}, {"id": "g6_q83", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L1: Living Things", "difficulty": "medium", "q": "What is keeping stable internal conditions called?", "choices": ["Homeostasis", "Photosynthesis", "Mutation", "Migration"], "answer": 0, "tip": "Like body temperature.", "svg": "plant_parts"}, {"id": "g6_q84", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L1: Living Things", "difficulty": "medium", "q": "An organism made of one cell is what?", "choices": ["Unicellular", "Multicellular", "Nonliving", "A virus"], "answer": 0, "tip": "Uni means one.", "svg": "plant_parts"}, {"id": "g6_q85", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L1: Living Things", "difficulty": "hard", "q": "A plant bends toward light. What is this?", "choices": ["Response to a stimulus", "Reproduction", "Classification", "Decay"], "answer": 0, "tip": "Light is the signal.", "svg": "plant_parts"}, {"id": "g6_q86", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L2: Classification System", "difficulty": "easy", "q": "What is the science of classifying organisms?", "choices": ["Taxonomy", "Geology", "Astronomy", "Ecology"], "answer": 0, "tip": "It names and groups.", "svg": "plant_parts"}, {"id": "g6_q87", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L2: Classification System", "difficulty": "easy", "q": "Which is the most specific level?", "choices": ["Species", "Kingdom", "Phylum", "Domain"], "answer": 0, "tip": "The smallest group.", "svg": "plant_parts"}, {"id": "g6_q88", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L2: Classification System", "difficulty": "medium", "q": "Which is the broadest level?", "choices": ["Domain", "Genus", "Family", "Species"], "answer": 0, "tip": "There are three.", "svg": "plant_parts"}, {"id": "g6_q89", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L2: Classification System", "difficulty": "medium", "q": "In Homo sapiens, what is Homo?", "choices": ["Genus", "Species", "Family", "Kingdom"], "answer": 0, "tip": "The first name.", "svg": "plant_parts"}, {"id": "g6_q90", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L2: Classification System", "difficulty": "hard", "q": "Two organisms share a genus. What else must they share?", "choices": ["Family", "Species", "Nothing", "Only color"], "answer": 0, "tip": "Higher levels include genus.", "svg": "plant_parts"}, {"id": "g6_q91", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L3: Viruses, Bacteria, Protists, and Fungi", "difficulty": "easy", "q": "Which has no nucleus?", "choices": ["Bacterium", "Fungus", "Amoeba", "Mold"], "answer": 0, "tip": "It is a prokaryote.", "svg": "plant_parts"}, {"id": "g6_q92", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L3: Viruses, Bacteria, Protists, and Fungi", "difficulty": "easy", "q": "Which can reproduce only inside a host cell?", "choices": ["Virus", "Bacterium", "Yeast", "Mushroom"], "answer": 0, "tip": "It is not a cell.", "svg": "plant_parts"}, {"id": "g6_q93", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L3: Viruses, Bacteria, Protists, and Fungi", "difficulty": "medium", "q": "How do fungi get food?", "choices": ["They absorb it", "They photosynthesize", "They chew it", "They filter sunlight"], "answer": 0, "tip": "They digest outside the body.", "svg": "plant_parts"}, {"id": "g6_q94", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L3: Viruses, Bacteria, Protists, and Fungi", "difficulty": "medium", "q": "Which is a protist?", "choices": ["Amoeba", "Mushroom", "Influenza", "Moss"], "answer": 0, "tip": "A single cell with a nucleus.", "svg": "plant_parts"}, {"id": "g6_q95", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L3: Viruses, Bacteria, Protists, and Fungi", "difficulty": "hard", "q": "Why do antibiotics not cure a cold?", "choices": ["Colds are caused by viruses", "Colds are caused by fungi", "Antibiotics feed viruses", "Colds are not real"], "answer": 0, "tip": "They target bacteria.", "svg": "plant_parts"}, {"id": "g6_q96", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L4: Plants and Animals", "difficulty": "easy", "q": "Which structure do plant cells have that animal cells lack?", "choices": ["Cell wall", "Nucleus", "Cell membrane", "Mitochondria"], "answer": 0, "tip": "It is stiff.", "svg": "plant_parts"}, {"id": "g6_q97", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L4: Plants and Animals", "difficulty": "easy", "q": "How do animals get food?", "choices": ["By eating other organisms", "By photosynthesis", "From sunlight only", "From rocks"], "answer": 0, "tip": "They are consumers.", "svg": "plant_parts"}, {"id": "g6_q98", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L4: Plants and Animals", "difficulty": "medium", "q": "Which plants have tubes to carry water?", "choices": ["Vascular plants", "Mosses", "Algae", "Fungi"], "answer": 0, "tip": "Ferns have them.", "svg": "plant_parts"}, {"id": "g6_q99", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L4: Plants and Animals", "difficulty": "medium", "q": "What is an animal without a backbone?", "choices": ["Invertebrate", "Vertebrate", "Mammal", "Reptile"], "answer": 0, "tip": "Most animals.", "svg": "plant_parts"}, {"id": "g6_q100", "unit": "3rd Trimester", "module": "Topic (10): Living Things in The Biosphere", "lesson": "L4: Plants and Animals", "difficulty": "hard", "q": "Which group of plants makes seeds in flowers?", "choices": ["Angiosperms", "Gymnosperms", "Ferns", "Mosses"], "answer": 0, "tip": "Fruit surrounds the seeds.", "svg": "plant_parts"}, {"id": "g6_q101", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L1: Earth's Interior", "difficulty": "easy", "q": "What is Earth's outermost layer?", "choices": ["Crust", "Mantle", "Outer core", "Inner core"], "answer": 0, "tip": "We live on it.", "svg": "landforms"}, {"id": "g6_q102", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L1: Earth's Interior", "difficulty": "easy", "q": "Which layer is the thickest?", "choices": ["Mantle", "Crust", "Inner core", "Soil"], "answer": 0, "tip": "Below the crust.", "svg": "landforms"}, {"id": "g6_q103", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L1: Earth's Interior", "difficulty": "medium", "q": "Which layer is liquid metal?", "choices": ["Outer core", "Inner core", "Crust", "Lithosphere"], "answer": 0, "tip": "Around the center.", "svg": "landforms"}, {"id": "g6_q104", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L1: Earth's Interior", "difficulty": "medium", "q": "How do scientists mainly study the deep interior?", "choices": ["Seismic waves", "Drilling to the core", "Telescopes", "Photographs"], "answer": 0, "tip": "Earthquakes help.", "svg": "landforms"}, {"id": "g6_q105", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L1: Earth's Interior", "difficulty": "hard", "q": "Why is the inner core solid though very hot?", "choices": ["Enormous pressure", "It is very cold", "It is made of ice", "It has no mass"], "answer": 0, "tip": "Particles are squeezed.", "svg": "landforms"}, {"id": "g6_q106", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L2: Minerals", "difficulty": "easy", "q": "Which is true of a mineral?", "choices": ["It is naturally occurring", "It is made by animals only", "It is a liquid", "It is plastic"], "answer": 0, "tip": "Also solid and inorganic.", "svg": "landforms"}, {"id": "g6_q107", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L2: Minerals", "difficulty": "easy", "q": "What scale ranks mineral hardness?", "choices": ["Mohs scale", "Kelvin scale", "Richter scale", "pH scale"], "answer": 0, "tip": "Talc is 1.", "svg": "landforms"}, {"id": "g6_q108", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L2: Minerals", "difficulty": "medium", "q": "Which is the hardest mineral on that scale?", "choices": ["Diamond", "Talc", "Quartz", "Calcite"], "answer": 0, "tip": "It is rated 10.", "svg": "landforms"}, {"id": "g6_q109", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L2: Minerals", "difficulty": "medium", "q": "What is how a mineral reflects light called?", "choices": ["Luster", "Streak", "Cleavage", "Density"], "answer": 0, "tip": "Metallic or glassy.", "svg": "landforms"}, {"id": "g6_q110", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L2: Minerals", "difficulty": "hard", "q": "A mineral splits into flat sheets. What property is this?", "choices": ["Cleavage", "Fracture", "Streak", "Luster"], "answer": 0, "tip": "Mica does it.", "svg": "landforms"}, {"id": "g6_q111", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L3: Rocks", "difficulty": "easy", "q": "Which rock forms from cooled melted rock?", "choices": ["Igneous", "Sedimentary", "Metamorphic", "Mineral ore only"], "answer": 0, "tip": "From magma or lava.", "svg": "landforms"}, {"id": "g6_q112", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L3: Rocks", "difficulty": "easy", "q": "Which rock often holds fossils?", "choices": ["Sedimentary", "Igneous", "Metamorphic", "Lava"], "answer": 0, "tip": "Layers.", "svg": "landforms"}, {"id": "g6_q113", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L3: Rocks", "difficulty": "medium", "q": "Which is a metamorphic rock?", "choices": ["Marble", "Basalt", "Sandstone", "Granite"], "answer": 0, "tip": "It was limestone.", "svg": "landforms"}, {"id": "g6_q114", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L3: Rocks", "difficulty": "medium", "q": "Large crystals in igneous rock suggest what?", "choices": ["Slow cooling underground", "Fast cooling at the surface", "No cooling", "Cooling in seconds"], "answer": 0, "tip": "Time lets crystals grow.", "svg": "landforms"}, {"id": "g6_q115", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L3: Rocks", "difficulty": "hard", "q": "Which process turns sediment into rock?", "choices": ["Compaction and cementation", "Melting and boiling", "Evaporation only", "Photosynthesis"], "answer": 0, "tip": "Pressed and glued.", "svg": "landforms"}, {"id": "g6_q116", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L4: Cycling of Rocks", "difficulty": "easy", "q": "What is the series of changes between rock types?", "choices": ["Rock cycle", "Water cycle", "Life cycle", "Carbon dating"], "answer": 0, "tip": "It goes on and on.", "svg": "landforms"}, {"id": "g6_q117", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L4: Cycling of Rocks", "difficulty": "easy", "q": "What breaks rock into sediment?", "choices": ["Weathering", "Cementation", "Crystallization", "Compaction"], "answer": 0, "tip": "At the surface.", "svg": "landforms"}, {"id": "g6_q118", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L4: Cycling of Rocks", "difficulty": "medium", "q": "What can sedimentary rock become under heat and pressure?", "choices": ["Metamorphic rock", "Lava directly", "Sediment only", "Air"], "answer": 0, "tip": "It does not melt.", "svg": "landforms"}, {"id": "g6_q119", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L4: Cycling of Rocks", "difficulty": "medium", "q": "What must happen for rock to become magma?", "choices": ["It melts", "It erodes", "It is cemented", "It is weathered"], "answer": 0, "tip": "Great heat.", "svg": "landforms"}, {"id": "g6_q120", "unit": "3rd Trimester", "module": "Topic (7): Minerals and Rocks in the Geosphere", "lesson": "L4: Cycling of Rocks", "difficulty": "hard", "q": "Can a metamorphic rock become sedimentary rock?", "choices": ["Yes, after weathering and cementing", "No, never", "Only on the Moon", "Only by freezing"], "answer": 0, "tip": "Any rock can be broken down.", "svg": "landforms"}, {"id": "g6_q121", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "easy", "q": "What do we use our senses to make?", "choices": ["Observations", "Laws", "Theories", "Controls"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q122", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "easy", "q": "Which tool measures temperature?", "choices": ["Thermometer", "Balance", "Ruler", "Stopwatch"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q123", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "easy", "q": "What is the SI base unit of length?", "choices": ["Meter", "Gram", "Liter", "Second"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q124", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "easy", "q": "Which tool measures liquid volume?", "choices": ["Graduated cylinder", "Balance", "Compass", "Thermometer"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q125", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "easy", "q": "What should you wear to protect your eyes?", "choices": ["Safety goggles", "Sandals", "Headphones", "A hat"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q126", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "medium", "q": "What is a variable?", "choices": ["A factor that can change", "A fixed law", "A final answer", "A lab tool"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q127", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "medium", "q": "What are constants in an experiment?", "choices": ["Factors kept the same", "Factors changed on purpose", "Measured outcomes", "Errors"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q128", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "medium", "q": "Which is a qualitative observation?", "choices": ["The liquid is blue", "The liquid is 20 mL", "The mass is 5 g", "It took 8 s"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q129", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "medium", "q": "What does a conclusion do?", "choices": ["States what the evidence shows", "Lists materials", "Asks the first question", "Names the tools"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q130", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "medium", "q": "How do you find the mean of values?", "choices": ["Add them and divide by their number", "Pick the largest", "Pick the middle one", "Subtract smallest from largest"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q131", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "hard", "q": "What is the mean of 4, 6 and 11?", "choices": ["7", "6", "21", "11"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q132", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "hard", "q": "On which axis is the independent variable usually graphed?", "choices": ["Horizontal", "Vertical", "Neither", "In the title"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q133", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "hard", "q": "What can a scientific model do?", "choices": ["Represent something hard to study directly", "Replace all evidence", "Never be changed", "Prove every idea"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q134", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "hard", "q": "One result is far from all the others. What should you do?", "choices": ["Record it and investigate", "Erase it silently", "Copy it to all trials", "Stop using data"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q135", "unit": "1st Trimester", "module": "Scientific Method", "lesson": "Scientific Method", "difficulty": "hard", "q": "Two things rise together. What does this alone show?", "choices": ["They are correlated", "One surely causes the other", "Neither was measured", "They are identical"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q136", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "easy", "q": "What is the symbol for oxygen?", "choices": ["O", "Ox", "Og", "Om"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q137", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "easy", "q": "Which is an element?", "choices": ["Gold", "Water", "Salt water", "Air"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q138", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "easy", "q": "Which is a compound?", "choices": ["Table salt", "Oxygen", "Copper", "Lemonade"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q139", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "easy", "q": "What are two or more bonded atoms called?", "choices": ["Molecule", "Mixture", "Nucleus", "Cell"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q140", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "easy", "q": "What lists all known elements?", "choices": ["Periodic table", "Food web", "Weather map", "Rock cycle"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q141", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "medium", "q": "What is another name for a homogeneous mixture?", "choices": ["Solution", "Element", "Compound", "Precipitate"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q142", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "medium", "q": "How can the parts of a mixture be separated?", "choices": ["By physical methods", "Only by nuclear reactions", "They can never be", "By naming them"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q143", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "medium", "q": "What is the formula for water?", "choices": ["H2O", "CO2", "O2", "NaCl"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q144", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "medium", "q": "Which is a homogeneous mixture?", "choices": ["Sugar water", "Vegetable soup", "Sand and pebbles", "Salad"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q145", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "medium", "q": "How many atoms are in one CO2 molecule?", "choices": ["3", "2", "1", "4"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q146", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "hard", "q": "How does a compound compare with its elements?", "choices": ["It can have very different properties", "It is always identical", "It has no mass", "It is just a loose blend"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q147", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "hard", "q": "Which is a pure substance?", "choices": ["Distilled water", "Sea water", "Soil", "Milk"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q148", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "hard", "q": "Which is chemically combined?", "choices": ["Carbon dioxide", "Fruit punch", "Iron mixed with sulfur unheated", "Air"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q149", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "hard", "q": "What makes elements different from each other?", "choices": ["The number of protons", "The container", "The temperature", "The amount present"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q150", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L1: Describing and Classifying Matter", "difficulty": "hard", "q": "How is table salt different from salt water?", "choices": ["Salt is a compound, salt water a mixture", "Both are elements", "Salt is a mixture, salt water an element", "Neither contains matter"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q151", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "easy", "q": "Which unit measures mass?", "choices": ["Gram", "Liter", "Meter", "Second"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q152", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "easy", "q": "Which unit suits the volume of a drink?", "choices": ["Milliliter", "Kilogram", "Kilometer", "Newton"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q153", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "easy", "q": "What tool measures the length of a book?", "choices": ["Ruler", "Balance", "Thermometer", "Barometer"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q154", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "easy", "q": "How many grams are in 1 kilogram?", "choices": ["1000", "100", "10", "10000"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q155", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "easy", "q": "Which has volume?", "choices": ["A rock", "A thought", "A shadow", "A number"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q156", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "medium", "q": "How do you find a box's volume?", "choices": ["Length times width times height", "Length plus width plus height", "Mass divided by length", "Length times two"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q157", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "medium", "q": "How can you find an irregular object's volume?", "choices": ["Water displacement", "Using a thermometer", "Weighing it only", "Timing its fall"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q158", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "medium", "q": "Your mass on the Moon compared with Earth is what?", "choices": ["The same", "Much less", "Much more", "Zero"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q159", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "medium", "q": "What is the density of pure water in g per cubic cm?", "choices": ["1", "10", "0.1", "100"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q160", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "medium", "q": "Which object floats in water?", "choices": ["One with density 0.8 g per cubic cm", "One with density 2.0", "One with density 7.8", "One with density 1.5"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q161", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "hard", "q": "Mass is 40 g and volume 8 cubic cm. What is density?", "choices": ["5 g per cubic cm", "320 g per cubic cm", "32 g per cubic cm", "0.2 g per cubic cm"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q162", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "hard", "q": "Density is 2 g per cubic cm and volume 15 cubic cm. What is mass?", "choices": ["30 g", "7.5 g", "17 g", "13 g"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q163", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "hard", "q": "Water rises from 20 mL to 32 mL with a rock. Its volume is what?", "choices": ["12 cubic cm", "52 cubic cm", "32 cubic cm", "20 cubic cm"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q164", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "hard", "q": "You cut a pure iron bar in half. What happens to its density?", "choices": ["It stays the same", "It halves", "It doubles", "It becomes zero"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q165", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L2: Measuring Matter", "difficulty": "hard", "q": "2.5 kg equals how many grams?", "choices": ["2500", "250", "25", "25000"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q166", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "easy", "q": "Which changes shape only?", "choices": ["Bending a wire", "Burning a match", "Baking bread", "Rusting a nail"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q167", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "easy", "q": "Which is a sign of chemical change?", "choices": ["New substance with new properties", "A smaller piece", "A new position", "A new container"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q168", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "easy", "q": "Dissolving sugar in water is what kind of change?", "choices": ["Physical", "Chemical", "Nuclear", "No change at all"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q169", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "easy", "q": "Rotting fruit is what kind of change?", "choices": ["Chemical", "Physical", "Only a shape change", "Only a state change"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q170", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "easy", "q": "Boiling water is what kind of change?", "choices": ["Physical", "Chemical", "Nuclear", "Biological"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q171", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "medium", "q": "What is the law about mass in reactions called?", "choices": ["Conservation of mass", "Law of gravity", "Law of inertia", "Law of reflection"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q172", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "medium", "q": "What reaction absorbs heat?", "choices": ["Endothermic", "Exothermic", "Physical only", "Freezing"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q173", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "medium", "q": "What is burning also called?", "choices": ["Combustion", "Condensation", "Sublimation", "Filtration"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q174", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "medium", "q": "Which needs oxygen to happen?", "choices": ["Rusting iron", "Cutting cloth", "Melting wax", "Crushing ice"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q175", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "medium", "q": "Mixing gives fizzing without heating. What likely happened?", "choices": ["A gas formed in a reaction", "Water boiled", "Ice melted", "Nothing changed"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q176", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "hard", "q": "A cold pack feels cold as it reacts. It is what?", "choices": ["Endothermic", "Exothermic", "A combustion", "A melting of metal"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q177", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "hard", "q": "12 g of carbon reacts with 32 g of oxygen completely. What mass of product?", "choices": ["44 g", "20 g", "32 g", "384 g"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q178", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "hard", "q": "Why can a burned log's ash weigh less than the log?", "choices": ["Gases escaped into the air", "Atoms were destroyed", "Fire removes mass forever", "Ash has no atoms"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q179", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "hard", "q": "Which color change shows a likely chemical change?", "choices": ["A cut apple browning", "Mixing blue and yellow beads", "Painting a wall", "Wearing a new shirt"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q180", "unit": "1st Trimester", "module": "Topic (1): Introduction to Matter", "lesson": "L3: Changes in Matter", "difficulty": "hard", "q": "What happens to atoms in a chemical change?", "choices": ["They are rearranged", "They are destroyed", "They become new elements", "They stop moving"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q181", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "easy", "q": "Which is a gas at room temperature?", "choices": ["Oxygen", "Iron", "Water", "Wood"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q182", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "easy", "q": "What is solid to liquid called?", "choices": ["Melting", "Freezing", "Boiling", "Condensing"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q183", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "easy", "q": "What is liquid to solid called?", "choices": ["Freezing", "Melting", "Evaporating", "Subliming"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q184", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "easy", "q": "Which has particles farthest apart?", "choices": ["Gas", "Solid", "Liquid", "Ice"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q185", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "easy", "q": "Which takes the shape of the bottom of a glass?", "choices": ["Liquid", "Solid", "Rock", "Ice cube"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q186", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "medium", "q": "How do particles in a solid move?", "choices": ["They vibrate in place", "They fly freely", "They do not move at all", "They flow past each other"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q187", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "medium", "q": "What is a liquid's resistance to flow?", "choices": ["Viscosity", "Density", "Pressure", "Hardness"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q188", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "medium", "q": "What pulls a water drop into a round shape?", "choices": ["Surface tension", "Magnetism", "Friction", "Sound"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q189", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "medium", "q": "Where does evaporation happen?", "choices": ["At the liquid's surface", "Only at the bottom", "Only inside solids", "Only in a vacuum"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q190", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "medium", "q": "What is the boiling point of water at sea level?", "choices": ["100 \u00b0C", "0 \u00b0C", "50 \u00b0C", "212 \u00b0C"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q191", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "hard", "q": "What happens to a balloon's gas volume when warmed at constant pressure?", "choices": ["It increases", "It decreases", "It becomes zero", "It stays fixed"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q192", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "hard", "q": "What is gas changing directly to solid?", "choices": ["Deposition", "Sublimation", "Condensation", "Melting"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q193", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "hard", "q": "What happens to temperature while pure ice melts?", "choices": ["It stays the same", "It rises quickly", "It falls quickly", "It reaches 100 \u00b0C"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q194", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "hard", "q": "Why does water boil at a lower temperature on a high mountain?", "choices": ["Air pressure is lower", "Gravity is gone", "Water has less mass", "The air is warmer"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q195", "unit": "1st Trimester", "module": "Topic (2): Solid, Liquid, and Gases", "lesson": "L1: States of Matter", "difficulty": "hard", "q": "At constant temperature, a gas's volume is doubled. Its pressure does what?", "choices": ["Halves", "Doubles", "Stays equal", "Becomes zero"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "sci_method"}, {"id": "g6_q196", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "easy", "q": "Which tool measures temperature?", "choices": ["Thermometer", "Balance", "Ruler", "Compass"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q197", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "easy", "q": "Faster particles usually mean what?", "choices": ["Higher temperature", "Lower temperature", "Less mass", "No energy"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q198", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "easy", "q": "Which is warmer?", "choices": ["40 \u00b0C", "10 \u00b0C", "0 \u00b0C", "\u22125 \u00b0C"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q199", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "easy", "q": "In which direction does heat flow by itself?", "choices": ["Hot to cold", "Cold to hot", "Only upward", "Only sideways"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q200", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "easy", "q": "What unit measures energy?", "choices": ["Joule", "Meter", "Gram", "Liter"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q201", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "medium", "q": "What is the total energy of particle motion and arrangement?", "choices": ["Thermal energy", "Temperature", "Density", "Weight"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q202", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "medium", "q": "Water boils at what Kelvin temperature at sea level?", "choices": ["373 K", "100 K", "273 K", "212 K"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q203", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "medium", "q": "What is 0 \u00b0C in Kelvin?", "choices": ["273 K", "0 K", "100 K", "32 K"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q204", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "medium", "q": "Which scale starts at absolute zero?", "choices": ["Kelvin", "Celsius", "Fahrenheit", "Richter"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q205", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "medium", "q": "At what Fahrenheit temperature does water freeze?", "choices": ["32", "0", "100", "212"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q206", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "hard", "q": "Two cups are at 60 \u00b0C. One holds more water. What is true?", "choices": ["The fuller cup has more thermal energy", "The fuller cup is hotter", "Both have equal energy", "The smaller has more"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q207", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "hard", "q": "What is 25 \u00b0C in Kelvin?", "choices": ["298 K", "248 K", "25 K", "325 K"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q208", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "hard", "q": "Ice is placed in a warm drink. What happens?", "choices": ["Heat flows from drink to ice", "Cold flows into the drink", "No energy moves", "Ice heats the drink"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q209", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "hard", "q": "How does cooling affect particle motion?", "choices": ["It slows", "It speeds up", "It is unchanged", "It doubles"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q210", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L1: Thermal Energy, Heat and Temperature", "difficulty": "hard", "q": "Why can a spark at high temperature do little harm?", "choices": ["It has very little mass, so little thermal energy", "It is actually cold", "It has no particles", "Heat cannot leave it"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q211", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "easy", "q": "A spoon warming in soup shows what?", "choices": ["Conduction", "Radiation only", "Reflection", "Condensation"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q212", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "easy", "q": "Warmth felt from a campfire across a gap is mainly what?", "choices": ["Radiation", "Conduction", "Sound", "Friction"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q213", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "easy", "q": "Where can convection happen?", "choices": ["Liquids and gases", "Only solids", "Only empty space", "Nowhere"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q214", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "easy", "q": "Which needs no matter to travel?", "choices": ["Radiation", "Conduction", "Convection", "All need matter"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q215", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "easy", "q": "Walking barefoot on hot sand heats feet by what?", "choices": ["Conduction", "Convection", "Radiation only", "Evaporation"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q216", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "medium", "q": "What is the circular flow in heated fluid called?", "choices": ["Convection current", "Electric current", "Tide", "Orbit"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q217", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "medium", "q": "What does cooled fluid usually do?", "choices": ["Sinks", "Rises", "Vanishes", "Becomes a solid at once"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q218", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "medium", "q": "Which color absorbs the most sunlight?", "choices": ["Black", "White", "Silver", "Yellow"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q219", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "medium", "q": "Why are heaters often placed low in a room?", "choices": ["Warm air rises and circulates", "Heat only travels down", "Cold air rises when heated", "Floors are gases"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q220", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "medium", "q": "What does a shiny foil blanket mainly reduce?", "choices": ["Loss by radiation", "Gravity", "Sound", "Mass"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q221", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "hard", "q": "A vacuum flask's empty gap blocks what?", "choices": ["Conduction and convection", "Radiation only", "Gravity", "Nothing"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q222", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "hard", "q": "How does a particle pass energy in conduction?", "choices": ["By colliding with neighbors", "By traveling across the whole object", "By making light only", "By losing its mass"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q223", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "hard", "q": "Which transfer mainly heats a pot's water throughout?", "choices": ["Convection", "Radiation", "Reflection", "Sublimation"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q224", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "hard", "q": "Why does metal feel colder than wood at room temperature?", "choices": ["It draws heat from your hand faster", "It is at a lower temperature", "It makes cold", "Wood produces heat"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q225", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L2: Heat Transfer", "difficulty": "hard", "q": "Sea breezes are an example of which transfer?", "choices": ["Convection", "Conduction", "Only radiation", "None"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q226", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "easy", "q": "Which is a poor conductor?", "choices": ["Wood", "Copper", "Iron", "Gold"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q227", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "easy", "q": "Why do pot handles often use plastic?", "choices": ["It conducts heat poorly", "It conducts heat well", "It makes heat", "It is a metal"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q228", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "easy", "q": "What happens to most materials when cooled?", "choices": ["They contract", "They expand", "They gain atoms", "They boil"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q229", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "easy", "q": "What does an insulator do?", "choices": ["Slows heat transfer", "Speeds heat transfer", "Creates heat", "Removes mass"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q230", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "easy", "q": "What keeps a person warm in winter?", "choices": ["A wool sweater trapping air", "A metal shirt", "A wet shirt", "A thin foil-free net"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q231", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "medium", "q": "What is the energy needed to raise 1 kg by 1 K called?", "choices": ["Specific heat", "Density", "Melting point", "Viscosity"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q232", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "medium", "q": "Which warms faster with equal mass and heating?", "choices": ["Metal", "Water", "Both the same", "Neither"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q233", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "medium", "q": "How does a liquid thermometer work?", "choices": ["The liquid expands when warmed", "The glass melts", "The liquid gains mass", "The numbers move"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q234", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "medium", "q": "Why do power lines sag more in summer?", "choices": ["They expand", "They contract", "They lose mass", "Gravity grows"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q235", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "medium", "q": "Which is best for the bottom of a pan?", "choices": ["Copper", "Rubber", "Foam", "Glass wool"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q236", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "hard", "q": "Why is water used to cool engines?", "choices": ["It has a high specific heat", "It has no mass", "It is an insulator of all heat", "It cannot warm"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q237", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "hard", "q": "A tight metal lid loosens in hot water. Why?", "choices": ["The metal expands", "The jar gains mass", "The metal shrinks", "The water glues it"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q238", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "hard", "q": "Why do double-pane windows save energy?", "choices": ["Trapped gas slows heat transfer", "Glass makes heat", "Two panes add light", "They stop gravity"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q239", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "hard", "q": "Water is unusual because from 4 \u00b0C to 0 \u00b0C it does what?", "choices": ["Expands", "Contracts", "Stays fixed", "Boils"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}, {"id": "g6_q240", "unit": "1st Trimester", "module": "Topic (4): Thermal Energy", "lesson": "L3: Heat and Materials", "difficulty": "hard", "q": "Equal masses get equal heat. Which rises least in temperature?", "choices": ["The one with highest specific heat", "The one with lowest specific heat", "All rise equally", "The smallest number"], "answer": 0, "tip": "Think back to the key ideas in this lesson.", "svg": "light_observe"}];
+
+      const urlParams = new URLSearchParams(location.search);
+      const urlTrimester = urlParams.get("trimester") || "ALL";
+      const urlLesson = urlParams.get("lesson") || "ALL";
+      let layoutKey = "classic";
+      let LADDERS = { ...BOARD_PRESETS.classic.ladders }, CHUTES = { ...BOARD_PRESETS.classic.chutes };
+      let allQuestions = FALLBACK_QUESTIONS.slice(), questions = [], questionPool = [];
+      let playerCount = 2, players = [], currentTurn = 0, turnNumber = 1;
+      let requireAnswer = true, timerEnabled = false, timerSeconds = 30, timerHandle = null;
+      let isBusy = false, muted = false, spins = { x: 0, y: 0 }, audioCtx = null;
+
+      const SKINS = ["#ffdbb4", "#f1c27d", "#e0ac69", "#c68642", "#8d5524"];
+      const HAIRS = ["#2b1b12", "#7a4a21", "#1c1c1c", "#b5651d"];
+      let setupData = [0, 1, 2, 3].map((i) => ({ name: `Player ${i + 1}`, gender: null, skin: 1 }));
+
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+      const setupPanel = document.getElementById("setupPanel"), gameArena = document.getElementById("gameArena");
+      const trimesterSelect = document.getElementById("trimesterSelect");
+      const lessonSelect = document.getElementById("lessonSelect"), countPills = document.getElementById("countPills");
+      const layoutPills = document.getElementById("layoutPills"), themeRow = document.getElementById("themeRow");
+      const playerInputs = document.getElementById("playerInputs"), requireAnswerCheck = document.getElementById("requireAnswerCheck");
+      const timerEnabledCheck = document.getElementById("timerEnabledCheck"), timerSecondsSelect = document.getElementById("timerSecondsSelect");
+      const startGameBtn = document.getElementById("startGameBtn"), newGameBtn = document.getElementById("newGameBtn");
+      const soundBtn = document.getElementById("soundBtn"), editQuestionsBtn = document.getElementById("editQuestionsBtn");
+      const statsBtn = document.getElementById("statsBtn"), shareBtn = document.getElementById("shareBtn");
+      const boardGrid = document.getElementById("boardGrid"), overlaySvg = document.getElementById("overlaySvg");
+      const tokensLayer = document.getElementById("tokensLayer"), scoreboard = document.getElementById("scoreboard");
+      const turnName = document.getElementById("turnName"), rollCountLabel = document.getElementById("rollCountLabel");
+      const statusBanner = document.getElementById("statusBanner"), layoutBadge = document.getElementById("layoutBadge");
+      const chapterMeta = document.getElementById("chapterMeta"), rollPop = document.getElementById("rollPop");
+      const turnKid = document.getElementById("turnKid"), winnerKid = document.getElementById("winnerKid");
+      const setupError = document.getElementById("setupError"), dieStage = document.getElementById("dieStage");
+      const cube = document.getElementById("cube"), rollBtn = document.getElementById("rollBtn");
+      const questionModal = document.getElementById("questionModal"), questionMeta = document.getElementById("questionMeta");
+      const questionTopic = document.getElementById("questionTopic"), timerPill = document.getElementById("timerPill");
+      const timerBarWrap = document.getElementById("timerBarWrap"), timerBar = document.getElementById("timerBar");
+      const questionPrompt = document.getElementById("questionPrompt"), choicesBox = document.getElementById("choicesBox");
+      const feedbackBox = document.getElementById("feedbackBox"), winnerModal = document.getElementById("winnerModal");
+      const winnerTitle = document.getElementById("winnerTitle"), winnerSub = document.getElementById("winnerSub");
+      const winnerStatsSummary = document.getElementById("winnerStatsSummary");
+
+      function emptyStats() { return { asked: 0, correct: 0, ladders: 0, chutes: 0, streak: 0, bestStreak: 0 }; }
+      function normalizeQuestion(raw) {
+        return {
+          unit: raw.unit || "",
+          lesson: raw.lesson || raw.topic || "Elevate Science",
+          q: raw.q || "",
+          choices: Array.isArray(raw.choices) ? raw.choices : [],
+          answer: Number.isInteger(raw.answer) ? raw.answer : 0,
+          tip: raw.tip || ""
+        };
+      }
+      function populateTrimesterFilter() {
+        const trimesters = [...new Set(allQuestions.map((q) => q.unit).filter(Boolean))];
+        trimesterSelect.innerHTML = `<option value="ALL">All Trimesters (Mixed)</option>`;
+        trimesters.forEach((t) => {
+          const opt = document.createElement("option");
+          opt.value = t; opt.textContent = t;
+          if (t === urlTrimester) opt.selected = true;
+          trimesterSelect.appendChild(opt);
+        });
+      }
+      function populateLessonFilter(selectedTri, keepLesson = "ALL") {
+        const list = selectedTri === "ALL" ? allQuestions : allQuestions.filter((q) => q.unit === selectedTri);
+        const lessons = [...new Set(list.map((q) => q.lesson).filter(Boolean))];
+        lessonSelect.innerHTML = `<option value="ALL">${selectedTri === "ALL" ? "All Lessons (Mixed)" : "All Lessons in " + selectedTri}</option>`;
+        lessons.forEach((l) => {
+          const opt = document.createElement("option");
+          opt.value = l; opt.textContent = l;
+          if (l === keepLesson) opt.selected = true;
+          lessonSelect.appendChild(opt);
+        });
+      }
+      function applyFilters() {
+        const tf = trimesterSelect.value, lf = lessonSelect.value;
+        questions = allQuestions.filter((q) => (tf === "ALL" || q.unit === tf) && (lf === "ALL" || q.lesson === lf));
+        if (!questions.length) questions = [...allQuestions];
+        questionPool = [];
+        const label = lf !== "ALL" ? lf : (tf !== "ALL" ? tf + " (All Lessons)" : "All Trimesters");
+        chapterMeta.textContent = `Elevate Science Grade 6 · ${questions.length} questions (${label})`;
+      }
+      function loadQuestionsFromFile() {
+        fetch("questions.json")
+          .then((r) => { if (!r.ok) throw new Error("No questions.json"); return r.json(); })
+          .then((data) => {
+            const list = (data.questions || []).map(normalizeQuestion).filter((q) => q.q && q.choices.length >= 2);
+            if (list.length) {
+              allQuestions = list;
+              try { localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(allQuestions)); } catch (_) {}
+              populateTrimesterFilter();
+              populateLessonFilter(trimesterSelect.value, urlLesson);
+              applyFilters();
+            }
+          })
+          .catch(() => {});
+      }
+      trimesterSelect.addEventListener("change", () => { populateLessonFilter(trimesterSelect.value, "ALL"); applyFilters(); });
+      lessonSelect.addEventListener("change", applyFilters);
+
+      function getAudio() {
+        if (muted) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+      function playTone(freq, duration = 0.08, type = "sine", delay = 0, vol = 0.08) {
+        const ctx = getAudio(); if (!ctx) return;
+        const osc = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime + delay;
+        osc.type = type; osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(vol, t); gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + duration + 0.01);
+      }
+      const playCheer = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.14, "triangle", i * 0.06, 0.06));
+      const playOops = () => playTone(210, 0.25, "sawtooth", 0, 0.06);
+
+      function kidSVG(o) {
+        const unknown = !o.gender, girl = o.gender === "girl";
+        const skin = unknown ? "#cbd5e1" : o.skin, col = unknown ? "#94a3b8" : o.color, hair = o.hair || "#2b1b12", shoe = "#1f2937";
+        const legL = `<rect x="22.8" y="57" width="6.4" height="19" rx="3.2" fill="${skin}"/><ellipse cx="25.6" cy="77" rx="5.8" ry="3.4" fill="${shoe}"/>`;
+        const legR = `<rect x="30.8" y="57" width="6.4" height="19" rx="3.2" fill="${skin}"/><ellipse cx="34.4" cy="77" rx="5.8" ry="3.4" fill="${shoe}"/>`;
+        const armL = `<rect x="12.6" y="40" width="6" height="16" rx="3" fill="${skin}"/><rect x="11.6" y="38.5" width="8" height="8" rx="3.6" fill="${col}"/>`;
+        const armR = `<rect x="41.4" y="40" width="6" height="16" rx="3" fill="${skin}"/><rect x="40.4" y="38.5" width="8" height="8" rx="3.6" fill="${col}"/>`;
+        const torso = girl ? `<path d="M20 40 Q30 36 40 40 L47 65 Q30 70 13 65 Z" fill="${col}"/>` : `<rect x="19" y="38" width="22" height="21" rx="7" fill="${col}"/><rect x="21" y="55" width="18" height="11" rx="3.5" fill="#334155"/>`;
+        const pig = girl ? `<circle cx="11.5" cy="26" r="5.6" fill="${hair}"/><circle cx="48.5" cy="26" r="5.6" fill="${hair}"/>` : "";
+        const head = `<circle cx="30" cy="23" r="14.5" fill="${skin}"/>`;
+        const hairTop = unknown ? "" : `<path d="M15.2 22.5 C13.5 7.5 24 4.5 30 5 C36.5 4.5 46.5 7.5 44.8 22.5 C41.5 15.5 36 14 30 14.6 C24 14 18.5 15.5 15.2 22.5 Z" fill="${hair}"/>`;
+        const face = unknown ? `<text x="30" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#475569">?</text>` : `<circle cx="24.6" cy="24.5" r="2.3" fill="#1e293b"/><circle cx="35.4" cy="24.5" r="2.3" fill="#1e293b"/><path d="M25.4 30 Q30 35.2 34.6 30" stroke="#7f1d1d" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
+        return `<svg class="kid-svg" viewBox="0 0 60 84" xmlns="http://www.w3.org/2000/svg"><ellipse cx="30" cy="80.5" rx="16" ry="3.2" fill="rgba(15,23,42,.22)"/>${legL}${legR}${torso}${armL}${armR}${pig}${head}${hairTop}${face}</svg>`;
+      }
+
+      function applyLayout(key) {
+        const preset = BOARD_PRESETS[key] || BOARD_PRESETS.classic;
+        layoutKey = key in BOARD_PRESETS ? key : "classic";
+        LADDERS = { ...preset.ladders }; CHUTES = { ...preset.chutes };
+        layoutBadge.innerHTML = `<strong>Layout:</strong> ${preset.label}`;
+      }
+      function applyTheme(theme) {
+        document.body.setAttribute("data-theme", theme);
+        themeRow.querySelectorAll(".theme-chip").forEach((b) => b.classList.toggle("active", b.dataset.theme === theme));
+      }
+      function renderPlayerInputs() {
+        playerInputs.innerHTML = "";
+        for (let i = 0; i < playerCount; i++) {
+          const row = document.createElement("div"); row.className = "player-card"; row.dataset.idx = i;
+          row.innerHTML = `<div class="pc-avatar"></div><div class="pc-main"><div class="player-input-row"><span class="color-dot" style="background:${PLAYER_COLORS[i]}"></span><input type="text" maxlength="18" placeholder="Player ${i + 1} name" /></div><div class="pc-choices"><span class="pc-label">I am a:</span><div class="gender-toggle"><button type="button" class="gbtn boy" data-g="boy">Boy</button><button type="button" class="gbtn girl" data-g="girl">Girl</button></div><div class="skin-picks">${SKINS.map((c, k) => `<button type="button" class="skin" data-s="${k}" style="background:${c}"></button>`).join("")}</div></div></div>`;
+          row.querySelector("input").value = setupData[i].name; playerInputs.appendChild(row); refreshSetupRow(i);
+        }
+      }
+      function refreshSetupRow(i) {
+        const row = playerInputs.children[i]; if (!row) return; const d = setupData[i];
+        row.querySelectorAll(".gbtn").forEach((b) => b.classList.toggle("active", b.dataset.g === d.gender));
+        row.querySelectorAll(".skin").forEach((b) => b.classList.toggle("active", Number(b.dataset.s) === d.skin));
+        row.querySelector(".pc-avatar").innerHTML = kidSVG({ gender: d.gender, color: PLAYER_COLORS[i], skin: SKINS[d.skin], hair: HAIRS[i] });
+        row.classList.remove("need");
+      }
+
+      playerInputs.addEventListener("input", (e) => { const c = e.target.closest(".player-card"); if (c && e.target.tagName === "INPUT") setupData[Number(c.dataset.idx)].name = e.target.value; });
+      playerInputs.addEventListener("click", (e) => { const c = e.target.closest(".player-card"); if (!c) return; const i = Number(c.dataset.idx), g = e.target.closest(".gbtn"), sk = e.target.closest(".skin"); if (g) setupData[i].gender = g.dataset.g; else if (sk) setupData[i].skin = Number(sk.dataset.s); else return; refreshSetupRow(i); setupError.classList.remove("show"); });
+      countPills.addEventListener("click", (e) => { const b = e.target.closest(".pill"); if (!b) return; playerCount = Number(b.dataset.count); countPills.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p === b)); renderPlayerInputs(); });
+      layoutPills.addEventListener("click", (e) => { const b = e.target.closest(".pill"); if (!b) return; layoutPills.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p === b)); applyLayout(b.dataset.layout); });
+      themeRow.addEventListener("click", (e) => { const b = e.target.closest(".theme-chip"); if (!b) return; applyTheme(b.dataset.theme); });
+
+      function getSquareCenter(sq) {
+        const idx = sq - 1, rB = Math.floor(idx / 10), cR = idx % 10;
+        const col = rB % 2 === 0 ? cR : 9 - cR, rT = 9 - rB;
+        return { x: (col + 0.5) * 100, y: (rT + 0.5) * 100 };
+      }
+      function buildBoard() {
+        boardGrid.innerHTML = "";
+        for (let rT = 0; rT < 10; rT++) {
+          const rB = 9 - rT;
+          for (let col = 0; col < 10; col++) {
+            const aCol = rB % 2 === 0 ? col : 9 - col, sq = rB * 10 + aCol + 1;
+            const cell = document.createElement("div"); cell.className = `cell c${(rT + col) % 4}`;
+            if (sq === 1) cell.classList.add("start-cell"); if (sq === 100) cell.classList.add("goal-cell");
+            let tag = "";
+            if (sq === 100) tag = `<span class="cell-tag goal">FINISH</span><span class="cell-trophy">&#127942;</span>`;
+            else if (sq === 1) tag = `<span class="cell-tag start">START</span>`;
+            else if (LADDERS[sq]) tag = `<span class="cell-tag ladder">↑ ${LADDERS[sq]}</span>`;
+            else if (CHUTES[sq]) tag = `<span class="cell-tag chute">↓ ${CHUTES[sq]}</span>`;
+            cell.innerHTML = `<span class="cell-num">${sq}</span>${tag}`; boardGrid.appendChild(cell);
+          }
+        }
+        let svg = "";
+        Object.entries(LADDERS).forEach(([fromStr, to]) => {
+          const a = getSquareCenter(Number(fromStr)), b = getSquareCenter(to), dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+          const nx = (-dy / len) * 14, ny = (dx / len) * 14;
+          svg += `<line x1="${a.x + nx}" y1="${a.y + ny}" x2="${b.x + nx}" y2="${b.y + ny}" stroke="#15803d" stroke-width="6" stroke-linecap="round" opacity="0.82"/><line x1="${a.x - nx}" y1="${a.y - ny}" x2="${b.x - nx}" y2="${b.y - ny}" stroke="#15803d" stroke-width="6" stroke-linecap="round" opacity="0.82"/>`;
+          const steps = Math.max(3, Math.floor(len / 55));
+          for (let s = 1; s < steps; s++) { const t = s / steps; svg += `<line x1="${a.x + dx * t + nx}" y1="${a.y + dy * t + ny}" x2="${a.x + dx * t - nx}" y2="${a.y + dy * t - ny}" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round" opacity="0.9"/>`; }
+        });
+        Object.entries(CHUTES).forEach(([fromStr, to]) => {
+          const a = getSquareCenter(Number(fromStr)), b = getSquareCenter(to), mx = (a.x + b.x) / 2 + (a.y - b.y) * 0.16, my = (a.y + b.y) / 2 + (b.x - a.x) * 0.16;
+          svg += `<path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" opacity="0.72"/><path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="#fca5a5" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round" opacity="0.95"/>`;
+        });
+        overlaySvg.innerHTML = svg;
+      }
+      function renderTokens() {
+        tokensLayer.innerHTML = "";
+        players.forEach((p, idx) => { const el = document.createElement("div"); el.className = "token"; el.id = `token-${idx}`; el.innerHTML = `<div class="token-tag" style="background:${p.color}">${esc(p.name)}</div><div class="bubble"></div>${kidSVG(p)}`; tokensLayer.appendChild(el); });
+        positionTokens();
+      }
+      function tokenXY(idx) {
+        const layouts = { 2:[[-2.8,4.3],[2.8,4.3]], 3:[[-3.2,3.3],[3.2,3.3],[0,4.9]], 4:[[-3.8,3.0],[3.8,3.0],[-2.0,5.0],[2.0,5.0]] };
+        const c = getSquareCenter(players[idx].pos), [ox, oy] = (layouts[players.length] || layouts[4])[idx];
+        return { x: c.x / 10 + ox, y: c.y / 10 + oy };
+      }
+      function positionTokens() {
+        players.forEach((p, idx) => { const el = document.getElementById(`token-${idx}`); if (!el) return; const pt = tokenXY(idx); el.style.left = `${pt.x}%`; el.style.top = `${pt.y}%`; el.style.zIndex = 10 + Math.round(pt.y * 2) + (idx === currentTurn ? 60 : 0); });
+      }
+      function updateSidebar() {
+        if (!players.length) return;
+        const active = players[currentTurn];
+        turnKid.innerHTML = kidSVG(active); turnName.textContent = `${active.name}'s Turn`; rollCountLabel.textContent = `Round ${turnNumber}`;
+        scoreboard.innerHTML = "";
+        players.forEach((p, idx) => {
+          const st = p.stats || emptyStats(), acc = st.asked ? `${Math.round((st.correct / st.asked) * 100)}%` : "—";
+          const row = document.createElement("div"); row.className = "score-row" + (idx === currentTurn ? " active" : "");
+          row.innerHTML = `<span class="score-left"><span class="mini-kid">${kidSVG(p)}</span><span>${esc(p.name)}<span class="score-meta">Acc: ${acc} · Streak: ${st.streak}</span></span></span><span>Sq <strong>${p.pos}</strong></span>`;
+          scoreboard.appendChild(row);
+          const tok = document.getElementById(`token-${idx}`); if (tok) tok.classList.toggle("active", idx === currentTurn);
+        });
+        positionTokens();
+      }
+      function setStatus(text, tone = "") { statusBanner.className = "status-banner" + (tone ? ` ${tone}` : ""); statusBanner.textContent = text; }
+      function nextQuestion() { if (!questionPool.length) questionPool = [...questions].sort(() => Math.random() - 0.5); return questionPool.pop(); }
+      function clearQuestionTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
+
+      function askQuestion(rollValue, callback) {
+        clearQuestionTimer();
+        const q = nextQuestion(), active = players[currentTurn];
+        questionMeta.textContent = `${active.name} rolled ${rollValue} — Answer to Move!`;
+        if (q.lesson) { questionTopic.textContent = q.lesson; questionTopic.classList.remove("hidden"); } else questionTopic.classList.add("hidden");
+        questionPrompt.textContent = q.q;
+        feedbackBox.className = "feedback-box"; feedbackBox.textContent = "";
+        choicesBox.innerHTML = "";
+        let answered = false;
+
+        const order = q.choices.map((c, i) => ({ c, i })).sort(() => Math.random() - 0.5);
+        order.forEach(({ c, i }) => {
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "choice-btn"; btn.textContent = c;
+          btn.addEventListener("click", () => {
+            if (answered) return; answered = true; clearQuestionTimer();
+            active.stats.asked++;
+            const ok = i === q.answer;
+            if (ok) { active.stats.correct++; active.stats.streak++; active.stats.bestStreak = Math.max(active.stats.bestStreak, active.stats.streak); btn.classList.add("correct"); feedbackBox.className = "feedback-box show ok"; feedbackBox.textContent = `Correct! ${q.tip || ""}`; playCheer(); }
+            else { active.stats.streak = 0; btn.classList.add("wrong"); choicesBox.querySelectorAll(".choice-btn").forEach((b, bi) => { if (order[bi].i === q.answer) b.classList.add("correct"); }); feedbackBox.className = "feedback-box show bad"; feedbackBox.textContent = `Not quite! ${q.tip || ""}`; playOops(); }
+            choicesBox.querySelectorAll(".choice-btn").forEach((b) => (b.disabled = true));
+            setTimeout(() => { questionModal.classList.remove("open"); callback(ok); }, ok ? 950 : 1600);
+          });
+          choicesBox.appendChild(btn);
+        });
+        questionModal.classList.add("open");
+
+        if (timerEnabled) {
+          let left = timerSeconds; timerPill.textContent = `${left}s`; timerPill.classList.remove("hidden"); timerBarWrap.classList.remove("hidden"); timerBar.style.width = "100%";
+          timerHandle = setInterval(() => {
+            left -= 0.25; timerBar.style.width = `${Math.max(0, (left / timerSeconds) * 100)}%`; timerPill.textContent = `${Math.ceil(left)}s`;
+            if (left <= 0 && !answered) {
+              answered = true; clearQuestionTimer(); active.stats.asked++; active.stats.streak = 0;
+              feedbackBox.className = "feedback-box show bad"; feedbackBox.textContent = `Time's up! ${q.tip || ""}`; playOops();
+              choicesBox.querySelectorAll(".choice-btn").forEach((b, bi) => { b.disabled = true; if (order[bi].i === q.answer) b.classList.add("correct"); });
+              setTimeout(() => { questionModal.classList.remove("open"); callback(false); }, 1500);
+            }
+          }, 250);
+        } else { timerPill.classList.add("hidden"); timerBarWrap.classList.add("hidden"); }
+      }
+
+      async function movePlayer(idx, steps) {
+        const p = players[idx];
+        for (let i = 1; i <= steps; i++) {
+          if (p.pos >= 100) break;
+          p.pos++; positionTokens(); playTone(320 + i * 40, 0.08);
+          await sleep(280);
+        }
+        if (LADDERS[p.pos]) {
+          const to = LADDERS[p.pos]; p.stats.ladders++;
+          setStatus(`${p.name} found a ladder! Climbing ${p.pos} → ${to}!`, "good"); playCheer();
+          await sleep(400); p.pos = to; positionTokens(); await sleep(600);
+        } else if (CHUTES[p.pos]) {
+          const to = CHUTES[p.pos]; p.stats.chutes++;
+          setStatus(`${p.name} hit a chute! Sliding ${p.pos} → ${to}.`, "warn"); playOops();
+          await sleep(400); p.pos = to; positionTokens(); await sleep(600);
+        }
+      }
+
+      function showWinner(p) {
+        playCheer();
+        winnerKid.innerHTML = kidSVG(p);
+        winnerTitle.textContent = `${p.name} Wins!`;
+        winnerSub.textContent = `Reached Square 100 in Round ${turnNumber}!`;
+        const st = p.stats, acc = st.asked ? `${Math.round((st.correct / st.asked) * 100)}%` : "—";
+        winnerStatsSummary.innerHTML = `<div style="display:flex; justify-content:center; gap:14px; font-size:0.9rem; font-weight:700; color:var(--muted);"><span>Accuracy: ${acc}</span><span>Best Streak: ${st.bestStreak}</span><span>Ladders: ${st.ladders}</span></div>`;
+        winnerModal.classList.add("open");
+      }
+
+      async function handleRoll() {
+        if (isBusy || !players.length) return;
+        isBusy = true; rollBtn.disabled = true;
+        const val = Math.floor(Math.random() * 6) + 1, active = players[currentTurn];
+        setStatus(`${active.name} is rolling...`);
+        spins.x += 720; spins.y += 720;
+        const rot = FACE_ROTATIONS[val];
+        cube.style.transform = `rotateX(${spins.x + rot.x}deg) rotateY(${spins.y + rot.y}deg)`;
+        playTone(300, 0.08, "triangle");
+        await sleep(650);
+        rollPop.textContent = val; rollPop.classList.remove("show"); void rollPop.offsetWidth; rollPop.classList.add("show");
+        await sleep(350);
+
+        const proceed = async (canMove) => {
+          if (canMove) {
+            setStatus(`${active.name} moves ${val} space${val === 1 ? "" : "s"}!`, "good");
+            await movePlayer(currentTurn, val);
+            if (active.pos >= 100) { active.pos = 100; updateSidebar(); showWinner(active); isBusy = false; return; }
+          } else {
+            setStatus(`${active.name} stays on square ${active.pos}.`, "warn");
+            await sleep(600);
+          }
+          currentTurn = (currentTurn + 1) % players.length;
+          if (currentTurn === 0) turnNumber++;
+          updateSidebar(); isBusy = false; rollBtn.disabled = false;
+          setStatus(`It's ${players[currentTurn].name}'s turn — Roll the Die!`);
+        };
+        if (requireAnswer) askQuestion(val, proceed); else proceed(true);
+      }
+
+      function startGame() {
+        const missing = setupData.slice(0, playerCount).findIndex((d) => !d.gender);
+        if (missing !== -1) {
+          setupError.textContent = `Please choose Boy or Girl for ${setupData[missing].name || `Player ${missing + 1}`}.`;
+          setupError.classList.add("show"); playerInputs.children[missing].classList.add("need"); return;
+        }
+        setupError.classList.remove("show");
+        requireAnswer = requireAnswerCheck.checked;
+        timerEnabled = timerEnabledCheck.checked;
+        timerSeconds = Number(timerSecondsSelect.value) || 30;
+        players = setupData.slice(0, playerCount).map((d, i) => ({
+          name: (d.name || `Player ${i + 1}`).trim(), gender: d.gender, skin: SKINS[d.skin], hair: HAIRS[i],
+          color: PLAYER_COLORS[i], pos: 1, stats: emptyStats()
+        }));
+        currentTurn = 0; turnNumber = 1; isBusy = false; rollBtn.disabled = false;
+        applyFilters(); buildBoard(); renderTokens(); updateSidebar();
+        setupPanel.classList.add("hidden"); gameArena.classList.remove("hidden");
+        setStatus(`It's ${players[0].name}'s turn — Click Roll Die!`);
+      }
+
+      function renderQBank() {
+        document.getElementById("qbCountLabel").textContent = `${allQuestions.length} total questions`;
+        document.getElementById("qbList").innerHTML = allQuestions.map((q, i) => `<div class="qbank-item"><div><strong>${esc(q.q)}</strong><div class="qbank-item-meta">${esc(q.unit || "General")} · ${esc(q.lesson)} · Ans: ${["A","B","C","D"][q.answer]}</div></div><button class="btn btn-danger btn-sm" type="button" data-del="${i}">Delete</button></div>`).join("");
+      }
+
+      startGameBtn.addEventListener("click", startGame);
+      rollBtn.addEventListener("click", handleRoll);
+      cube.addEventListener("click", handleRoll);
+      newGameBtn.addEventListener("click", () => { gameArena.classList.add("hidden"); setupPanel.classList.remove("hidden"); winnerModal.classList.remove("open"); });
+      document.getElementById("playAgainBtn").addEventListener("click", () => { winnerModal.classList.remove("open"); startGame(); });
+      document.getElementById("winnerNewSetupBtn").addEventListener("click", () => { winnerModal.classList.remove("open"); gameArena.classList.add("hidden"); setupPanel.classList.remove("hidden"); });
+      soundBtn.addEventListener("click", () => { muted = !muted; soundBtn.textContent = `Sound: ${muted ? "Off" : "On"}`; });
+      editQuestionsBtn.addEventListener("click", () => { renderQBank(); document.getElementById("qbankModal").classList.add("open"); });
+      statsBtn.addEventListener("click", () => {
+        const rows = players.map((p) => { const s = p.stats; return `<tr><td><strong>${esc(p.name)}</strong></td><td>Sq ${p.pos}</td><td>${s.correct}/${s.asked}</td><td>${s.bestStreak}</td><td>${s.ladders}</td><td>${s.chutes}</td></tr>`; }).join("");
+        document.getElementById("statsBody").innerHTML = players.length ? `<table class="stats-table"><thead><tr><th>Player</th><th>Pos</th><th>Score</th><th>Best Streak</th><th>Ladders</th><th>Chutes</th></tr></thead><tbody>${rows}</tbody></table>` : `<p style="color:var(--muted);">Start a game to see match stats.</p>`;
+        document.getElementById("statsModal").classList.add("open");
+      });
+      shareBtn.addEventListener("click", () => {
+        const u = new URL(location.href); u.searchParams.set("trimester", trimesterSelect.value); u.searchParams.set("lesson", lessonSelect.value);
+        document.getElementById("shareLinkBox").value = u.toString(); document.getElementById("copyConfirm").textContent = "";
+        document.getElementById("shareModal").classList.add("open");
+      });
+      document.getElementById("copyShareBtn").addEventListener("click", () => {
+        navigator.clipboard?.writeText(document.getElementById("shareLinkBox").value).catch(() => {});
+        document.getElementById("copyConfirm").textContent = "Copied!";
+      });
+      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.close).classList.remove("open")));
+      document.getElementById("qbList").addEventListener("click", (e) => {
+        const d = e.target.closest("[data-del]"); if (!d) return;
+        allQuestions.splice(Number(d.dataset.del), 1); try { localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(allQuestions)); } catch (_) {}
+        populateTrimesterFilter(); populateLessonFilter(trimesterSelect.value, lessonSelect.value); applyFilters(); renderQBank();
+      });
+      document.getElementById("qbAddBtn").addEventListener("click", () => {
+        const q = document.getElementById("qbPrompt").value.trim();
+        const c = [0,1,2,3].map((i) => document.getElementById(`qbC${i}`).value.trim());
+        if (!q || c.some((x) => !x)) return;
+        allQuestions.push({ unit: trimesterSelect.value !== "ALL" ? trimesterSelect.value : "Custom", lesson: document.getElementById("qbTopic").value.trim() || "Custom", q, choices: c, answer: Number(document.getElementById("qbAnswer").value), tip: document.getElementById("qbTip").value.trim() });
+        try { localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(allQuestions)); } catch (_) {}
+        document.getElementById("qbPrompt").value = ""; [0,1,2,3].forEach((i) => document.getElementById(`qbC${i}`).value = "");
+        populateTrimesterFilter(); populateLessonFilter(trimesterSelect.value, lessonSelect.value); applyFilters(); renderQBank();
+      });
+      document.getElementById("qbResetBtn").addEventListener("click", () => { loadQuestionsFromFile(); renderQBank(); });
+      document.getElementById("qbExportBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ title: "Savvas Elevate Science Grade 6", questions: allQuestions }, null, 2)], { type: "application/json" });
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "questions.json"; a.click();
+      });
+
+      renderPlayerInputs();
+      applyLayout("classic");
+      applyTheme("forest");
+      populateTrimesterFilter();
+      populateLessonFilter(trimesterSelect.value, urlLesson);
+      applyFilters();
+      loadQuestionsFromFile();
+    })();
+  </script>
+</body>
+</html>
